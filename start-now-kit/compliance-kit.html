@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隱私合規工具包 · SpaceMatch AI</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 80px}
+.kicker{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:28px;margin:4px 0 6px}
+h2{font-size:19px;margin:30px 0 10px;border-left:4px solid var(--brand);padding-left:12px}
+.crumb{color:var(--muted);font-size:13px}.crumb a{color:var(--brand2)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(108,140,255,.12);color:#cdd8ff}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:5px 0}
+.chk li{list-style:none}.chk li::before{content:"☐ ";color:var(--muted)}
+.consent{background:var(--panel2);border:1px dashed var(--brand);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#dfe6f5;margin:8px 0}
+.warn{color:var(--accent);font-size:12.5px}
+.fill{display:inline-block;min-width:120px;border-bottom:1px dashed var(--muted);color:var(--muted)}
+@media print{body{background:#fff;color:#111}}
+</style></head><body><div class="wrap">
+<div class="kicker">Start-Now Kit · 解阻擋項 ③</div>
+<h1>隱私合規工具包</h1>
+<p class="crumb">目的:把 <a href="../pre-dev-gate/privacy-dpia.html">DPIA</a> 推進到<b>可簽核</b>。內容可先做,最後仍需 DPO/法遵正式簽核。<a href="../can-start-now.html">← 可先實作</a></p>
+<div class="box warn">⚠️ 本工具包為<b>可先準備</b>的合規素材;不等於合規完成。正式簽核與法律意見仍需 DPO / 法遵 / 律師確認。</div>
+
+<h2>1 · DPIA 簽核前待完成清單</h2>
+<ul class="chk">
+<li>資料盤點確認(位置精度、3D 掃描、語音)最小化到必要範圍</li>
+<li>每筆資料的法律依據與保存期限確定(見 DPIA §1)</li>
+<li>跨境傳輸判定(模型 API 是否境外)→ 決定是否需 SCC</li>
+<li>殘餘風險由 DPO 評估並接受</li>
+<li>DSR(查詢/刪除/撤回)流程可執行</li>
+<li>威脅模型(STRIDE)緩解措施已排入開發需求</li>
+</ul>
+
+<h2>2 · 第三方 DPA / SCC 檢核(對供應商要問的)</h2>
+<p class="warn">對象:雲端 GPU、物件儲存、商用生成模型 API。</p>
+<table>
+<tr><th>#</th><th>要確認的問題</th><th>可接受答案</th><th>供應商回覆</th></tr>
+<tr><td>1</td><td>是否會用我方資料<b>再訓練</b>模型?</td><td>否(關鍵)</td><td class="fill"></td></tr>
+<tr><td>2</td><td>資料落地區域?是否可指定?</td><td>可指定/境內優先</td><td class="fill"></td></tr>
+<tr><td>3</td><td>是否簽署 DPA(資料處理協議)?</td><td>是</td><td class="fill"></td></tr>
+<tr><td>4</td><td>資料保存與刪除機制?</td><td>可依請求刪除</td><td class="fill"></td></tr>
+<tr><td>5</td><td>是否有再委外(sub-processor)?</td><td>需揭露清單</td><td class="fill"></td></tr>
+<tr><td>6</td><td>安全認證(ISO 27001 等)?</td><td>有</td><td class="fill"></td></tr>
+</table>
+
+<h2>3 · 同意文案範本(掃描/定位前分層告知)</h2>
+<div class="consent"><b>【啟用定位】</b><br>
+為了幫你媒合<b>附近</b>的合格工班,我們需要在你使用媒合功能時取得位置。位置只用於此目的,會話結束後降為區域級,不會分享給第三方。你可隨時在設定關閉。〔同意〕〔暫不〕</div>
+<div class="consent"><b>【AR 空間掃描】</b><br>
+掃描會建立你空間的 3D 模型,用來生成佈局與走查。模型加密保存,僅你可存取,可隨時刪除。我們不會用它做行銷或訓練 AI。〔我了解並同意〕</div>
+<div class="consent"><b>【語音需求】</b><br>
+你的語音會轉成文字以生成佈局,音檔在轉檔後即刪除(≤24 小時)。〔同意〕</div>
+
+<h2>4 · DSR(當事人權利)流程</h2>
+<table>
+<tr><th>權利</th><th>使用者操作</th><th>後端動作</th><th>SLA</th></tr>
+<tr><td>查詢/匯出</td><td>帳號內「下載我的資料」</td><td>打包 3D+位置紀錄</td><td>≤30 天</td></tr>
+<tr><td>刪除</td><td>「刪除我的資料」</td><td>連動第三方處理者刪除</td><td>≤30 天</td></tr>
+<tr><td>撤回同意</td><td>設定關閉定位/掃描</td><td>停止後續蒐集</td><td>即時</td></tr>
+</table>
+
+<h2>5 · 簽核</h2>
+<table>
+<tr><th>角色</th><th>姓名</th><th>簽核</th><th>日期</th></tr>
+<tr><td>DPO / 資料保護</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>Security Lead</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>Legal</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+</table>
+<p class="crumb" style="margin-top:8px">三方簽核完成 → 清除<b>阻擋項③</b>,方可蒐集真實資料與上線。</p>
+
+<p class="crumb" style="margin-top:24px">SpaceMatch AI · Start-Now Kit · 隱私合規 · 2026-07-03</p>
+</div></body></html>

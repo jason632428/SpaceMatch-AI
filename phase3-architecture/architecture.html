@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 3 · 架構與技術選型</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:30px;margin:0 0 6px;background:linear-gradient(90deg,#fff,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:20px;margin:38px 0 12px;border-left:4px solid var(--brand);padding-left:12px}
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;overflow-x:auto}
+.stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.scard h5{margin:0 0 6px;color:var(--accent);font-size:14px}.scard p{margin:0;font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}th{background:rgba(108,140,255,.12);color:#cdd8ff}
+.ok{color:var(--ok);font-weight:700}
+.decision{border:1px solid var(--ok);background:rgba(55,214,122,.08);border-radius:12px;padding:14px;margin-top:14px}.decision b{color:var(--ok)}
+</style></head><body><div class="wrap">
+<div class="tag">SpaceMatch AI · Phase 3</div>
+<h1>架構與規劃 · 技術選型 / 系統設計 / PoC</h1>
+<p style="color:var(--muted)">扮演角色:🏗️ 架構師 · 🕶️ AR 工程 · 🧠 AI/ML　|　交付物:技術棧、微服務架構圖、效能可行性 PoC</p>
+
+<h2>1 · 系統架構圖 (微服務)</h2>
+<div class="diagram">
+<svg viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" style="min-width:820px;width:100%">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c8cff"/><stop offset="1" stop-color="#39d0c8"/></linearGradient>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6c8cff"/></marker>
+</defs>
+<style>.node{fill:#0f1524;stroke:#25314f;stroke-width:1.5;rx:12}.lbl{fill:#e8edf7;font:600 14px Segoe UI, sans-serif}.sub{fill:#9aa7c2;font:11px Segoe UI, sans-serif}.edge{stroke:#6c8cff;stroke-width:1.6;fill:none;marker-end:url(#arrow)}</style>
+<!-- client -->
+<rect class="node" x="30" y="190" width="150" height="80" rx="12" fill="url(#g1)"/>
+<text x="105" y="225" text-anchor="middle" fill="#06101f" font-weight="700">📱 App / AR</text>
+<text x="105" y="245" text-anchor="middle" fill="#06101f" font-size="11">RN + ARKit/ARCore</text>
+<!-- gateway -->
+<rect class="node" x="250" y="195" width="160" height="70" rx="12"/>
+<text x="330" y="225" text-anchor="middle" class="lbl">API Gateway</text>
+<text x="330" y="244" text-anchor="middle" class="sub">NestJS</text>
+<!-- services -->
+<rect class="node" x="520" y="40" width="200" height="66" rx="12"/>
+<text x="620" y="68" text-anchor="middle" class="lbl">🧠 AI Service</text>
+<text x="620" y="88" text-anchor="middle" class="sub">FastAPI + GPU · 生成佈局</text>
+<rect class="node" x="520" y="130" width="200" height="66" rx="12"/>
+<text x="620" y="158" text-anchor="middle" class="lbl">📍 Match Service</text>
+<text x="620" y="178" text-anchor="middle" class="sub">PostGIS · 10km 媒合</text>
+<rect class="node" x="520" y="220" width="200" height="66" rx="12"/>
+<text x="620" y="248" text-anchor="middle" class="lbl">🗄️ Model Store</text>
+<text x="620" y="268" text-anchor="middle" class="sub">S3 · 3D/AR 資產</text>
+<rect class="node" x="520" y="310" width="200" height="66" rx="12"/>
+<text x="620" y="338" text-anchor="middle" class="lbl">🔐 Auth / Pay / Review</text>
+<text x="620" y="358" text-anchor="middle" class="sub">信任機制</text>
+<!-- data -->
+<rect class="node" x="770" y="130" width="110" height="156" rx="12"/>
+<text x="825" y="195" text-anchor="middle" class="lbl">DB</text>
+<text x="825" y="215" text-anchor="middle" class="sub">Postgres</text>
+<text x="825" y="232" text-anchor="middle" class="sub">+PostGIS</text>
+<text x="825" y="252" text-anchor="middle" class="sub">Redis</text>
+<!-- edges -->
+<path class="edge" d="M180,230 L248,230"/>
+<path class="edge" d="M410,220 L518,73"/>
+<path class="edge" d="M410,228 L518,163"/>
+<path class="edge" d="M410,238 L518,253"/>
+<path class="edge" d="M410,248 L518,343"/>
+<path class="edge" d="M720,163 L768,190"/>
+<path class="edge" d="M720,253 L768,240"/>
+</svg>
+</div>
+<p style="color:var(--muted);font-size:13px">AI 與媒合服務可獨立擴縮;GPU 推論節點與一般 API 分離,尖峰各自 auto-scale。</p>
+
+<h2>2 · 技術棧決策</h2>
+<div class="stack">
+  <div class="scard"><h5>前端 / App</h5><p>React Native(跨平台)+ ARKit / ARCore 原生 AR 橋接</p></div>
+  <div class="scard"><h5>後端</h5><p>NestJS API Gateway + Python FastAPI 跑 AI 服務</p></div>
+  <div class="scard"><h5>AI / ML</h5><p>多模態 LLM:語音→佈局;影像模型:風格分析(Track B)</p></div>
+  <div class="scard"><h5>資料 / 基建</h5><p>PostgreSQL + PostGIS(LBS)、Redis、S3、雲端 GPU 推論</p></div>
+</div>
+
+<h2>3 · 可行性 PoC(效能紅線)</h2>
+<table>
+<tr><th>假設</th><th>PoC 結論</th><th>對策</th></tr>
+<tr><td>AR 10 秒量測 1:1 模型</td><td class="ok">可達(受光線影響)</td><td>低光提示 + 誤差 ±3cm 標註</td></tr>
+<tr><td>AI 15 秒生成 3 版佈局</td><td class="ok">需快取 + 串流回傳</td><td>先回骨架、漸進出圖</td></tr>
+</table>
+<div class="decision"><b>✅ 可行性通過:</b>效能紅線在「快取＋串流＋容差標註」策略下成立 → 進入 Phase 4 開發。此圖已同步 FigJam 白板。</div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:30px">SpaceMatch AI · Phase 3 交付物 · 2026-07-03</p>
+</div></body></html>

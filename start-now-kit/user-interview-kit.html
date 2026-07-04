@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用戶訪談工具包 · SpaceMatch AI</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 80px}
+.kicker{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:28px;margin:4px 0 6px}
+h2{font-size:19px;margin:30px 0 10px;border-left:4px solid var(--brand);padding-left:12px}
+h3{font-size:15px;margin:16px 0 6px;color:var(--accent)}
+.crumb{color:var(--muted);font-size:13px}.crumb a{color:var(--brand2)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(108,140,255,.12);color:#cdd8ff}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:5px 0}
+.q{font-weight:600;color:#dfe6f5}
+.hint{color:var(--muted);font-size:12.5px}
+.fill{display:inline-block;min-width:140px;border-bottom:1px dashed var(--muted)}
+.gate{border:1px solid var(--ok);background:rgba(55,214,122,.08);border-radius:12px;padding:12px 14px;margin:12px 0}.gate b{color:var(--ok)}
+@media print{body{background:#fff;color:#111}}
+</style></head><body><div class="wrap">
+<div class="kicker">Start-Now Kit · 解阻擋項 ①</div>
+<h1>用戶訪談工具包</h1>
+<p class="crumb">目的:把先前的「模擬訪談」換成真實研究,驗證三大痛點假設。<a href="../can-start-now.html">← 可先實作</a> · <a href="../discussion-pack.html">討論包</a></p>
+
+<h2>1 · 目標與樣本</h2>
+<div class="box">
+<b>研究問題:</b>三大痛點(資訊不對稱 / 溝通成本 / 設計門檻)是否真實且嚴重?屋主是否願意用 AI+AR 自組發包?<br>
+<b>樣本:</b>≥ 8 位(Track A 為主)。招募條件見篩選問卷。<br>
+<b>形式:</b>1 對 1 深度訪談,45–60 分鐘,錄音需同意。
+</div>
+
+<h2>2 · 篩選問卷 (Screener)</h2>
+<table>
+<tr><th>#</th><th>問題</th><th>合格條件</th></tr>
+<tr><td>S1</td><td>過去 2 年內是否曾/正在裝修或翻修?</td><td>是</td></tr>
+<tr><td>S2</td><td>是自己找工班發包,還是全交給統包?</td><td>Track A:自己發包;Track B:統包</td></tr>
+<tr><td>S3</td><td>預算敏感度(1–5)</td><td>Track A 取 ≥4</td></tr>
+<tr><td>S4</td><td>是否用過手機做過空間量測/設計 App?</td><td>不限,記錄</td></tr>
+<tr><td>S5</td><td>年齡 / 居住地 / 屋型</td><td>取多樣性</td></tr>
+</table>
+<p class="hint">目標配比:Track A 約 6 位、Track B 約 2 位;涵蓋不同屋型與經驗程度。</p>
+
+<h2>3 · 訪談腳本</h2>
+<div class="box">
+<h3>暖身(5 分)</h3>
+<ul><li class="q">可以先聊聊你最近一次裝修/整理家裡的經驗嗎?</li><li class="hint">目的:建立情境,取得真實故事而非假設性回答。</li></ul>
+
+<h3>痛點探詢(20 分 · 開放式,不要引導)</h3>
+<ol>
+<li class="q">整個過程中,最讓你頭痛或卡住的是什麼?（追問:為什麼？後來怎麼解決？）</li>
+<li class="q">找師傅/工班時,你怎麼判斷該不該信任對方?有沒有踩過雷?<span class="hint">→ 驗證「資訊不對稱」</span></li>
+<li class="q">你怎麼跟設計師或師傅表達你想要的樣子?有沒有溝通不到位的時候?<span class="hint">→ 驗證「溝通成本」</span></li>
+<li class="q">在「決定要做什麼樣的設計」這件事上,你覺得難嗎?難在哪?<span class="hint">→ 驗證「設計門檻」</span></li>
+<li class="q">尺寸、預算這些,你當時怎麼抓?有沒有算錯或超支?</li>
+</ol>
+
+<h3>概念反應(15 分 · 給情境,不要推銷)</h3>
+<ol start="6">
+<li class="q">如果有個 App 能讓你講話就生成 3 種佈局、用手機掃就有 1:1 模型,你直覺會想用嗎?哪裡會讓你猶豫?</li>
+<li class="q">如果它還能幫你找附近評價好的工班,你會信任它推薦的人嗎?要看到什麼才敢下單?<span class="hint">→ 驗證信任機制設計</span></li>
+</ol>
+
+<h3>意願與收尾(10 分)</h3>
+<ol start="8">
+<li class="q">這樣的服務,你覺得合理的收費方式是?(抽成 / 訂閱 / 免費)</li>
+<li class="q">最後,如果只能改善你剛剛講的一件事,你最希望是哪件?</li>
+</ol>
+</div>
+
+<h2>4 · 記錄模板(每場一份)</h2>
+<table>
+<tr><th>欄位</th><th>內容</th></tr>
+<tr><td>受訪者代號 / 日期</td><td class="fill">　</td></tr>
+<tr><td>痛點①資訊不對稱:成立? 證據引言</td><td class="fill">　</td></tr>
+<tr><td>痛點②溝通成本:成立? 證據引言</td><td class="fill">　</td></tr>
+<tr><td>痛點③設計門檻:成立? 證據引言</td><td class="fill">　</td></tr>
+<tr><td>對 AI/AR 概念的反應</td><td class="fill">　</td></tr>
+<tr><td>信任門檻(要看到什麼才下單)</td><td class="fill">　</td></tr>
+<tr><td>付費意願</td><td class="fill">　</td></tr>
+<tr><td>意外發現 / 金句</td><td class="fill">　</td></tr>
+</table>
+
+<h2>5 · 分析與通過門檻</h2>
+<div class="gate"><b>驗證通過標準(建議):</b>每個痛點在 ≥8 場中有 <b>≥6 場</b>出現具體、非引導性的證據 → 該假設成立;若某痛點證據不足 → 需修正 PRD 的問題陳述與 MVP 優先級。輸出:更新 <a href="../pre-dev-gate/PRD.html">PRD §1 問題陳述</a> 並清除阻擋項①。</div>
+
+<h2>6 · 同意與隱私</h2>
+<ul><li>訪談前口頭 + 書面告知:錄音用途、僅供內部研究、可隨時退出、資料去識別化保存。</li><li>不蒐集非必要個資;錄音檔轉逐字稿後於約定期限刪除。</li></ul>
+
+<p class="crumb" style="margin-top:24px">SpaceMatch AI · Start-Now Kit · 用戶訪談 · 2026-07-03</p>
+</div></body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpaceMatch AI — 現在可先實作(不受影響)</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+.kicker{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:30px;margin:4px 0 6px;background:linear-gradient(90deg,#fff,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:20px;margin:32px 0 12px;border-left:4px solid var(--brand);padding-left:12px}
+.crumb{color:var(--muted);font-size:13px}
+.crumb a{color:var(--brand2)}
+.principle{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.principle b{color:var(--brand2)}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.grp.can{border-left:4px solid var(--ok)}
+.grp h3{margin:0 0 4px;font-size:16px}
+.grp .why{color:var(--muted);font-size:13px;margin:0 0 10px}
+.item{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.item .ic{flex:0 0 auto;font-size:14px;margin-top:2px}
+.item .t{font-size:14px}.item .t b{color:#dfe6f5}
+.item .t .note{color:var(--muted);font-size:12.5px}
+.warnline{color:var(--accent);font-size:12.5px}
+.no{color:var(--warn);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:rgba(108,140,255,.12);color:#cdd8ff}
+.tldr{border:1px solid var(--ok);background:rgba(55,214,122,.08);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:15px}
+.tldr b{color:var(--ok)}
+.pri{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#06101f;margin-left:6px}
+.p1{background:var(--accent)}.p2{background:#c9d24a}
+</style></head><body><div class="wrap">
+<div class="kicker">SpaceMatch AI · No-Regret Work</div>
+<h1>現在可先實作(不受影響)</h1>
+<p class="crumb">給小組評估「哪些可以平行開跑、不怕被討論結果推翻」。相關:<a href="discussion-pack.html">討論包</a> · <a href="pre-dev-gate/phase-readiness-review.html">就緒度審核</a> · <a href="talk.html">交付物索引</a></p>
+
+<div class="principle">
+<b>判斷標準(No-Regret):</b>不依賴「①真實研究結論 ②可查市場數據 ③商業模式決策 ④DPIA 簽核」的工作,就可以現在做 —— 不管小組怎麼決定、阻擋項怎麼解,都不會白做。
+</div>
+
+<h2>✅ 可先做</h2>
+
+<div class="grp can">
+<h3>A · 技術去風險 spike<span class="pri p1">最優先</span></h3>
+<p class="why">純技術問題,與商業模式/Persona/市場數據無關;做了就是把最大風險提前排除。</p>
+<div class="item"><span class="ic">🧠</span><div class="t"><b>AI 佈局生成 prototype</b> — 接模型 API 驗證「文字→3 版佈局」品質與 15 秒紅線。<span class="note">無個資,零依賴。</span></div></div>
+<div class="item"><span class="ic">⚡</span><div class="t"><b>串流架構驗證</b> — 骨架先回、漸進出圖的延遲預算是否成立。</div></div>
+<div class="item"><span class="ic">🕶️</span><div class="t"><b>AR 量測精度 spike</b> — 測 ARKit/ARCore 在真實房間誤差是否 ≤3cm。<span class="warnline">⚠️ 界線:只用團隊自己的空間測試、不儲存、不接真實用戶 → 屬內部 R&D,不觸 DPIA。</span></div></div>
+<div class="item"><span class="ic">📍</span><div class="t"><b>LBS / PostGIS 查詢</b> — 用<b>假資料</b>壓測 10km 地理查詢效能與索引。</div></div>
+</div>
+
+<div class="grp can">
+<h3>B · 工程地基(與任何決策無關)</h3>
+<p class="why">純工程 hygiene,無論產品怎麼定都用得到。</p>
+<div class="item"><span class="ic">🛠️</span><div class="t">Repo / CI / lint / 測試框架 / 開發環境(docker-compose 骨架)</div></div>
+<div class="item"><span class="ic">🚪</span><div class="t">API Gateway 骨架 + health check</div></div>
+<div class="item"><span class="ic">🔌</span><div class="t"><b><code>LayoutProvider</code> 抽象介面</b> — 讓「商用 API vs 自建模型」日後可換,D7 技術棧怎麼定都適用</div></div>
+<div class="item"><span class="ic">📈</span><div class="t">logging / 可觀測性 scaffolding</div></div>
+</div>
+
+<div class="grp can">
+<h3>C · 設計底層(只做底層、不做定案)</h3>
+<div class="item"><span class="ic">✅</span><div class="t">設計 tokens(色/字/間距)+ 原子元件(按鈕/輸入/卡片)—— 流程怎麼變都要用</div></div>
+<div class="item"><span class="ic">⛔</span><div class="t"><span class="note">不做:定案的畫面流程(依賴驗證後的需求)</span></div></div>
+</div>
+
+<div class="grp can">
+<h3>D · 埋點 schema 設計</h3>
+<div class="item"><span class="ic">✅</span><div class="t"><b>設計</b>事件規格(內建隱私最小化,如位置只存距離桶)</div></div>
+<div class="item"><span class="ic">⛔</span><div class="t"><span class="note">不做:蒐集<b>真實用戶</b>事件(要等 DPIA)</span></div></div>
+</div>
+
+<div class="grp can">
+<h3>E · 解阻擋項的「前置準備」<span class="pri p2">高價值</span></h3>
+<p class="why">不算動開發,但能直接加速解鎖三個阻擋項。<b style="color:var(--ok)">✅ 現成工具已備好(start-now-kit/),可直接用:</b></p>
+<div class="item"><span class="ic">🗣️</span><div class="t"><a href="start-now-kit/user-interview-kit.html" style="color:var(--brand2)"><b>用戶訪談工具包</b></a> — 篩選問卷 + 訪談腳本 + 記錄模板 + 通過門檻 → 解阻擋①</div></div>
+<div class="item"><span class="ic">📊</span><div class="t"><a href="start-now-kit/market-research-plan.html" style="color:var(--brand2)"><b>市場調研計畫</b></a> — 資料來源清單 + TAM/SAM/SOM 模板 + 競品表 → 解阻擋②<br><span class="note">✅ 已附<a href="research/deep-research-findings.html" style="color:var(--ok)">深度研究報告</a>:5,500 億產值、554 萬老屋、競品版圖、AR 精度、法遵(皆有來源)</span></div></div>
+<div class="item"><span class="ic">🔐</span><div class="t"><a href="start-now-kit/compliance-kit.html" style="color:var(--brand2)"><b>隱私合規工具包</b></a> — DPA 檢核 + 同意文案 + DSR 流程 + 簽核表 → 解阻擋③</div></div>
+</div>
+
+<h2>⛔ 先別碰(一定會被影響)</h2>
+<table>
+<tr><th>項目</th><th>被什麼卡住</th></tr>
+<tr><td class="no">定案 UI 畫面 / 完整流程</td><td>驗證後需求 + 商業模式決策</td></tr>
+<tr><td class="no">蒐集真實用戶資料 / 上線處理位置·3D</td><td>DPIA 簽核</td></tr>
+<tr><td class="no">供給端(工班)註冊·報價流程</td><td>商業模式 D1 + 供給體驗決策</td></tr>
+<tr><td class="no">任何用真實位置 / 3D 資料的功能</td><td>DPIA 簽核</td></tr>
+</table>
+
+<h2>依賴對照(什麼卡住什麼)</h2>
+<table>
+<tr><th>阻擋 / 決策</th><th>會影響</th><th>不影響</th></tr>
+<tr><td>①真實用戶研究</td><td>需求、畫面流程</td><td>技術 spike、工程地基</td></tr>
+<tr><td>②市場數據</td><td>Go/No-Go、優先級</td><td>技術、設計 tokens</td></tr>
+<tr><td>③DPIA 簽核</td><td>真實資料蒐集、上線</td><td>假資料 spike、schema 設計</td></tr>
+<tr><td>商業模式 D1</td><td>供給端流程、變現</td><td>AI/AR/LBS 核心技術</td></tr>
+</table>
+
+<div class="tldr"><b>一句話:</b>先做「技術 spike + 工程地基 + 設計 tokens + 埋點 schema + 解阻擋前置」;先別做「定案畫面 + 真實資料 + 供給端流程」。</div>
+
+<p class="crumb" style="margin-top:24px">SpaceMatch AI · Can-Start-Now · 2026-07-03</p>
+</div></body></html>

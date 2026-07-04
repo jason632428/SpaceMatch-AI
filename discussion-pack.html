@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpaceMatch AI — 小組討論包</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:940px;margin:0 auto;padding:40px 22px 80px}
+.kicker{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:30px;margin:4px 0 6px;background:linear-gradient(90deg,#fff,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:20px;margin:34px 0 12px;border-left:4px solid var(--brand);padding-left:12px}
+.now{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.now b{color:var(--brand2)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;color:#06101f;margin:2px}
+.p-ver{background:var(--accent)}.p-part{background:#c9d24a}.p-frz{background:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:rgba(108,140,255,.12);color:#cdd8ff}
+.dec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.dec .q{font-weight:700;color:var(--accent);font-size:15px}
+.dec .rec{color:var(--muted);font-size:13.5px;margin-top:4px}
+.dec .rec b{color:var(--brand2)}
+.fill{display:inline-block;min-width:120px;border-bottom:1px dashed var(--muted);color:var(--muted);font-size:12px}
+.agenda li{margin:6px 0}
+.blocker{border-left:3px solid var(--warn);background:rgba(255,107,107,.06);padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0}
+.dont{border-left:3px solid var(--muted);background:var(--panel2);padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0;font-size:14px}
+a{color:var(--brand2)}
+.print{color:var(--muted);font-size:12px}
+@media print{body{background:#fff;color:#111}.wrap{max-width:100%}h1{color:#111;-webkit-text-fill-color:#111}}
+</style></head><body><div class="wrap">
+<div class="kicker">SpaceMatch AI · Meeting-ready</div>
+<h1>小組討論包 (Discussion Pack)</h1>
+<p class="print">開會前先看這份。詳細交付物索引見 <a href="talk.html">talk.html</a>;完整審核見 <a href="pre-dev-gate/phase-readiness-review.html">phase-readiness-review.html</a>;可平行開跑的工作見 <a href="can-start-now.html">can-start-now.html</a>。</p>
+
+<h2>1 · 一句話現況</h2>
+<div class="now">
+<b>流程走過一輪、開發前文件已備齊,但「開發前關卡 = NOT READY」,不能進開發。</b><br>
+各階段就緒度:
+<span class="pill p-ver">Phase 0–1 待驗證</span>
+<span class="pill p-part">Phase 2–3 部分過早</span>
+<span class="pill p-frz">Phase 4–7 凍結</span><br>
+<span class="print">目前真正該做的:把 Phase 0–1 的模擬換成真實研究/數據 ＋ Phase 2–3 的探索性工作。</span>
+</div>
+
+<h2>2 · 這次會議要決定什麼(核心)</h2>
+<p class="print">每項附我的建議;「負責人 / 期限」留白給小組填。</p>
+
+<div class="dec"><div class="q">D1 · 商業模式是否拍板?</div>
+<div class="rec">建議:<b>成交抽成 5–8%(主)+ 供給端訂閱曝光(次),屋主端早期免費</b>。　負責人 <span class="fill">　</span>　期限 <span class="fill">　</span></div></div>
+
+<div class="dec"><div class="q">D2 · MVP 是否只做 Track A?</div>
+<div class="rec">建議:<b>是</b>,先驗證 Track A 閉環,Track B 延後。　負責人 <span class="fill">　</span>　期限 <span class="fill">　</span></div></div>
+
+<div class="dec"><div class="q">D3 · 誰執行真實用戶訪談(≥8 位)?何時完成?</div>
+<div class="rec">🚧 這是進開發前的<b>阻擋項①</b>,Persona/需求都靠它驗證。　負責人 <span class="fill">　</span>　期限 <span class="fill">　</span></div></div>
+
+<div class="dec"><div class="q">D4 · 誰負責取得可查證的市場數據(取代估算)?</div>
+<div class="rec">🚧 <b>阻擋項②</b>。需引用來源的 TAM/SAM/SOM 與競品資料。　負責人 <span class="fill">　</span>　期限 <span class="fill">　</span></div></div>
+
+<div class="dec"><div class="q">D5 · DPIA 由誰負責、何時能簽核?(合規紅線)</div>
+<div class="rec">🚧 <b>阻擋項③</b>。位置+3D 掃描屬高風險資料,未簽核不得蒐集真實資料或部署。　負責人 <span class="fill">　</span>　期限 <span class="fill">　</span></div></div>
+
+<div class="dec"><div class="q">D6 · 平台法律定位由誰與法遵確認?</div>
+<div class="rec">建議:平台=<b>媒合+工具+合約範本</b>,明確非施工方;需法遵確認條款。　負責人 <span class="fill">　</span>　期限 <span class="fill">　</span></div></div>
+
+<div class="dec"><div class="q">D7 · 技術棧是否暫定接受?</div>
+<div class="rec">建議暫定:<b>RN + ARKit/ARCore、NestJS、FastAPI+GPU、Postgres+PostGIS</b>(可改)。　負責人 <span class="fill">　</span>　期限 <span class="fill">　</span></div></div>
+
+<h2>3 · 建議會議議程(約 60 分鐘)</h2>
+<ul class="agenda">
+<li><b>0–5 分</b> · 對齊現況(這份 §1)</li>
+<li><b>5–20 分</b> · 商業模式 & MVP 範圍(D1、D2)</li>
+<li><b>20–40 分</b> · 三個阻擋項分工:研究、市場數據、DPIA(D3、D4、D5)</li>
+<li><b>40–50 分</b> · 法律定位 & 技術棧暫定(D6、D7)</li>
+<li><b>50–60 分</b> · 確認行動項與負責人(§4)、訂下次檢核日</li>
+</ul>
+
+<h2>4 · 行動項(會議中填)</h2>
+<table>
+<tr><th>#</th><th>行動</th><th>負責人</th><th>期限</th><th>狀態</th></tr>
+<tr><td>A1</td><td>安排 ≥8 位真實用戶訪談</td><td></td><td></td><td>未開始</td></tr>
+<tr><td>A2</td><td>蒐集可查證市場數據與競品資料</td><td></td><td></td><td>未開始</td></tr>
+<tr><td>A3</td><td>啟動 DPIA 並排簽核</td><td></td><td></td><td>未開始</td></tr>
+<tr><td>A4</td><td>法遵確認平台責任邊界與合約範本</td><td></td><td></td><td>未開始</td></tr>
+<tr><td>A5</td><td>（自行新增）</td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>5 · 開放決策記錄 (Decision Log)</h2>
+<table>
+<tr><th>決策</th><th>暫定內容</th><th>狀態</th></tr>
+<tr><td>商業模式</td><td>抽成 5–8% + 訂閱</td><td>待小組確認</td></tr>
+<tr><td>MVP 範圍</td><td>只做 Track A</td><td>待小組確認</td></tr>
+<tr><td>Go/No-Go</td><td>暫定 GO(依估算)</td><td>待真實市場數據</td></tr>
+<tr><td>技術棧</td><td>RN/NestJS/FastAPI/PostGIS</td><td>暫定</td></tr>
+</table>
+
+<h2>6 · 進開發前必清的 3 個阻擋項</h2>
+<div class="blocker"><b>①</b> 真實用戶研究(≥8 訪談)—— 目前為模擬。</div>
+<div class="blocker"><b>②</b> 市場數字 —— 目前為估算,需可查來源。</div>
+<div class="blocker"><b>③</b> Privacy DPIA —— 未簽核(高風險敏感資料)。</div>
+<p class="print">三項全清 + PRD 簽核 = Definition of Ready,才可進 Phase 4 開發。</p>
+
+<h2>7 · 這次先「別」做</h2>
+<div class="dont">❌ 不要開始 Phase 4 真實開發 —— 關卡未過。<br>
+❌ 不要把 Phase 2 視覺 / Phase 3 架構當定案 —— 目前是探索。<br>
+❌ 不要引用 Phase 5–7 的數字(QA 通過率、AR 精度、A/B +39%)—— 皆為<b>示意/目標值,非量測結果</b>。</div>
+
+<p class="print" style="margin-top:30px">SpaceMatch AI · Discussion Pack · 2026-07-03　|　可直接列印(已含列印樣式)</p>
+</div></body></html>

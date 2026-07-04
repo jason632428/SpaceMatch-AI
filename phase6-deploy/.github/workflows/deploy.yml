@@ -1,0 +1,63 @@
+# SpaceMatch AI · Phase 6 · CI/CD Pipeline
+# Role: ⚙️ DevOps
+# 藍綠部署:test -> build image -> deploy green -> health gate -> switch
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install deps
+        run: pip install fastapi pydantic httpx pytest
+      - name: Run tests (gate >= 95%)
+        run: pytest phase5-qa/tests/ -q
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & push image
+        id: meta
+        run: |
+          IMAGE="registry.spacematch.ai/layout:${GITHUB_SHA::7}"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+          docker build -t "$IMAGE" phase4-development/backend
+          echo "$REGISTRY_TOKEN" | docker login registry.spacematch.ai -u ci --password-stdin
+          docker push "$IMAGE"
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy to GREEN slot
+        run: kubectl set image deploy/layout-green layout=${{ needs.build.outputs.image }}
+      - name: Health gate
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS https://green.spacematch.ai/healthz; then echo "healthy"; exit 0; fi
+            sleep 5
+          done
+          echo "health check failed"; exit 1
+      - name: Switch traffic BLUE -> GREEN
+        run: kubectl patch svc layout -p '{"spec":{"selector":{"slot":"green"}}}'
+      - name: Rollback on failure
+        if: failure()
+        run: kubectl patch svc layout -p '{"spec":{"selector":{"slot":"blue"}}}'

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy DPIA + 威脅模型 · SpaceMatch AI</title>
+<style>
+:root{--bg:#0d1017;--panel:#161b26;--ink:#e9edf5;--muted:#9aa7bd;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#28303f;--ok:#37d67a;--warn:#ff6b6b;--hi:#ff6b6b;--md:#ffb457;--lo:#37d67a}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.doc{max-width:900px;margin:0 auto;padding:44px 26px 90px}
+.crumb{color:var(--muted);font-size:12px}
+h1{font-size:26px;margin:0 0 4px}h1 small{display:block;font-size:14px;color:var(--brand2);font-weight:400;margin-top:6px}
+.meta{color:var(--muted);font-size:13px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);margin:16px 0}
+.meta b{color:var(--ink)}
+h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .n{color:var(--brand);font-family:monospace;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1b2230;color:#cdd8ff}
+code{background:#0a0e16;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#8fe;font-size:12px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.risk{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#0a0e16}
+.hi{background:var(--hi)}.md{background:var(--md)}.lo{background:var(--lo)}
+.callout{border-left:3px solid var(--warn);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+</style></head><body><div class="doc">
+<div class="crumb">SpaceMatch AI › Pre-Development Gate › Privacy DPIA &amp; Threat Model</div>
+<h1>Data Protection Impact Assessment + 威脅模型<small>SpaceMatch AI — Track A MVP</small></h1>
+<div class="meta"><b>依據:</b> GDPR Art.35 / 台灣個資法　|　<b>狀態:</b> Draft — 需 DPO/法遵簽核(進入開發前阻擋項)　|　<b>資料保護官(DPO):</b> —</div>
+
+<div class="callout"><b>為何需要 DPIA:</b>本產品處理<b>高隱私風險之個人資料</b> —— 精確位置(LBS)、住家 3D 空間掃描(可推斷居住環境與財產)、語音需求。屬 GDPR「大規模、系統性、可能高風險」情境,<b>強制</b>做 DPIA。</div>
+<div class="callout" style="border-left-color:var(--accent)"><b>⚖️ 法律定性更正(依桌面研究):</b>台灣《個資法》的<b>「特種(敏感)個資」僅六類</b>(病歷/醫療/基因/性生活/健康檢查/犯罪前科)。位置與 3D 掃描<b>不是</b>法定特種個資,但只要可識別個人即屬應保護之<b>個人資料</b>,須依 §8 明確告知並取得同意;因其可間接推斷住家與財產,實務仍<b>比照高標準</b>處理。詳見 <a href="../research/deep-research-findings.html" style="color:var(--brand2)">深度研究報告 §5</a>。此為研究整理,非法律意見。</div>
+
+<h2><span class="n">1.</span>資料盤點 (Data Inventory)</h2>
+<table>
+<tr><th>資料</th><th>類別</th><th>目的</th><th>法律依據</th><th>保存期限</th></tr>
+<tr><td>精確位置(GPS)</td><td>敏感</td><td>10km 工班媒合</td><td>明示同意</td><td>會話結束即刪精確值,僅留區域級</td></tr>
+<tr><td>3D 空間掃描</td><td>敏感</td><td>生成佈局、走查</td><td>明示同意 / 契約履行</td><td>專案結束 + 90 天;可隨時刪</td></tr>
+<tr><td>語音需求</td><td>個資</td><td>轉文字生成佈局</td><td>明示同意</td><td>轉文字後刪音檔(≤24h)</td></tr>
+<tr><td>帳號 / 聯絡</td><td>個資</td><td>發包聯繫</td><td>契約履行</td><td>帳號有效期</td></tr>
+<tr><td>工班評價</td><td>個資</td><td>信任機制</td><td>正當利益</td><td>去識別後保留</td></tr>
+</table>
+
+<h2><span class="n">2.</span>資料流與處理者 (Data Flow &amp; Processors)</h2>
+<ul>
+<li>裝置 → Gateway(TLS)→ AI/Match 服務;3D/位置僅在必要服務內流動。</li>
+<li><b>第三方處理者:</b>雲端 GPU(生成)、物件儲存(S3)、商用生成模型 API。<b>需簽 DPA(資料處理協議),並確認不將資料用於再訓練。</b></li>
+<li>跨境傳輸:若模型 API 在境外,需標準契約條款(SCC)/當事人告知。</li>
+</ul>
+
+<h2><span class="n">3.</span>隱私設計原則 (Privacy by Design)</h2>
+<ul>
+<li><b>最小化:</b>位置只取媒合所需精度;會話後降級為區域級。</li>
+<li><b>目的限制:</b>3D 掃描僅供本專案生成,不做行銷/再訓練。</li>
+<li><b>可控:</b>使用者可查詢、下載、刪除其 3D 模型與位置(DSR)。</li>
+<li><b>安全:</b>靜態加密 + 傳輸加密 + 簽章短效 URL + RBAC。</li>
+<li><b>同意:</b>掃描/定位前分層告知並取得明示同意,可撤回。</li>
+</ul>
+
+<h2><span class="n">4.</span>當事人權利 (Data Subject Rights · DSR)</h2>
+<table>
+<tr><th>權利</th><th>實作</th><th>SLA</th></tr>
+<tr><td>查詢/取得</td><td>帳號內匯出(含 3D 模型、位置紀錄)</td><td>≤30 天</td></tr>
+<tr><td>刪除(被遺忘)</td><td>一鍵刪除 3D + 位置;連動處理者刪除</td><td>≤30 天</td></tr>
+<tr><td>撤回同意</td><td>設定內關閉定位/掃描,停止後續蒐集</td><td>即時</td></tr>
+</table>
+
+<h2><span class="n">5.</span>威脅模型 (STRIDE)</h2>
+<table>
+<tr><th>類型</th><th>威脅</th><th>風險</th><th>緩解</th></tr>
+<tr><td>Spoofing</td><td>假冒工班/使用者身分</td><td><span class="risk hi">高</span></td><td>工班資格驗證、MFA、JWT + mTLS</td></tr>
+<tr><td>Tampering</td><td>竄改發包單/評價</td><td><span class="risk md">中</span></td><td>簽章、稽核日誌、不可變評價紀錄</td></tr>
+<tr><td>Repudiation</td><td>否認發包/糾紛</td><td><span class="risk md">中</span></td><td>履約留痕、時間戳、合約範本存證</td></tr>
+<tr><td>Information Disclosure</td><td>3D 模型/位置外洩(可定位住家)</td><td><span class="risk hi">高</span></td><td>加密、簽章短效 URL、最小蒐集、DPA 禁再訓練</td></tr>
+<tr><td>Denial of Service</td><td>大量生成請求耗盡 GPU</td><td><span class="risk md">中</span></td><td>速率限制、佇列、每帳號重生成上限</td></tr>
+<tr><td>Elevation of Privilege</td><td>越權存取他人 3D 資料</td><td><span class="risk hi">高</span></td><td>RBAC、資源層授權檢查、簽章 URL 綁定使用者</td></tr>
+</table>
+
+<h2><span class="n">6.</span>殘餘風險與結論 (Residual Risk)</h2>
+<ul>
+<li>最高殘餘風險:<b>3D 空間 + 位置的資訊揭露</b>(可反推住家)。緩解後降至可接受,但<b>必須</b>落實 DPA 禁再訓練與短效簽章 URL,否則不得上線。</li>
+<li>需監控:模型 API 供應商的資料使用條款變更。</li>
+</ul>
+
+<h2><span class="n">7.</span>簽核 (Approval — 開發前阻擋項)</h2>
+<table>
+<tr><th>角色</th><th>狀態</th></tr>
+<tr><td>DPO / 資料保護</td><td style="color:var(--warn)">Pending(阻擋)</td></tr>
+<tr><td>Security Lead</td><td style="color:var(--warn)">Pending(阻擋)</td></tr>
+<tr><td>Legal</td><td style="color:var(--warn)">Pending</td></tr>
+</table>
+<p class="crumb">結論:<b style="color:var(--warn)">未通過</b> —— DPIA 需正式簽核並完成 DPA/SCC 才可進入開發與蒐集真實資料。</p>
+
+<p class="crumb" style="margin-top:30px">SpaceMatch AI · Pre-Dev Gate · DPIA v0.1 · 2026-07-03</p>
+</div></body></html>

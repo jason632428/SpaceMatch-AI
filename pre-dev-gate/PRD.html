@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRD · SpaceMatch AI (Track A MVP)</title>
+<style>
+:root{--bg:#0d1017;--panel:#161b26;--ink:#e9edf5;--muted:#9aa7bd;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#28303f;--ok:#37d67a;--warn:#ff6b6b;--p0:#ff6b6b;--p1:#ffb457;--p2:#9aa7bd}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.doc{max-width:900px;margin:0 auto;padding:44px 26px 90px}
+.meta{color:var(--muted);font-size:13px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);margin:16px 0 8px}
+.meta b{color:var(--ink)}
+h1{font-size:30px;margin:0 0 4px}h1 small{display:block;font-size:14px;color:var(--brand2);font-weight:400;margin-top:6px;letter-spacing:1px}
+h2{font-size:20px;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .n{color:var(--brand);font-family:monospace;margin-right:8px}
+h3{font-size:16px;margin:20px 0 6px;color:#cfd8ea}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1b2230;color:#cdd8ff}
+code{background:#0a0e16;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#8fe;font-size:12.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#0a0e16}
+.p0{background:var(--p0)}.p1{background:var(--p1)}.p2{background:var(--p2)}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.callout{border-left:3px solid var(--brand);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+.goal{border-left-color:var(--ok)}.nongoal{border-left-color:var(--warn)}
+.sign td{height:34px}.sign .st{color:var(--muted)}
+.crumb{color:var(--muted);font-size:12px}
+</style></head><body><div class="doc">
+<div class="crumb">SpaceMatch AI › Pre-Development Gate › PRD</div>
+<h1>Product Requirements Document<small>SpaceMatch AI — Track A MVP(AI 共創 × 精準發包)</small></h1>
+
+<div class="meta">
+<b>狀態:</b> Draft for Review　|　<b>作者:</b> PM(本次執行者兼任)　|　<b>版本:</b> v0.1　|　<b>日期:</b> 2026-07-03<br>
+<b>審核人:</b> 工程 Lead / 設計 Lead / 資安 / 法遵 / 數據　|　<b>目標 Gate:</b> Definition of Ready → 進入 Phase 4 開發
+</div>
+
+<h2><span class="n">1.</span>問題陳述 (Problem)</h2>
+<p>屋主自組裝修(DIY 發包)時,面臨三個具體障礙:</p>
+<ol>
+<li><b>資訊不對稱</b> — 找不到可信工班,擔心價格與品質被剝削。</li>
+<li><b>溝通成本高</b> — 需求難以精準表達,尺寸與空間難以對齊。</li>
+<li><b>設計門檻高</b> — 一般人無法將「想要的感覺」轉成可執行的空間方案。</li>
+</ol>
+<p class="crumb">證據等級:⚠️ 目前為假設,來源為模擬訪談。<b>進入開發前必須以 ≥8 位真實受訪者驗證(見 §9 阻擋項)。</b></p>
+
+<h2><span class="n">2.</span>目標與非目標 (Goals / Non-Goals)</h2>
+<div class="callout goal"><b>Goals</b>
+<ul>
+<li>G1:讓屋主用語音/文字在 15 秒內得到 3 版可行佈局。</li>
+<li>G2:用 AR 在 10 秒內產出 1:1 空間模型並可 360° 走查確認。</li>
+<li>G3:媒合 10km 內已驗證工班,並完成一鍵發包。</li>
+<li>G4:透過信任機制(評價/合約範本)降低「選工班」流失。</li>
+</ul></div>
+<div class="callout nongoal"><b>Non-Goals(本 MVP 明確不做)</b>
+<ul>
+<li>Track B(風格 DNA / 精選工作室)—— 延後至驗證後。</li>
+<li>平台內金流託管與履約保證 —— v1 只提供合約範本與導引。</li>
+<li>跨城市規模化 —— 先單一城市封閉 Beta。</li>
+<li>Android + iOS 全平台同時 —— 先鎖定一個平台驗證(見 Design Doc)。</li>
+</ul></div>
+
+<h2><span class="n">3.</span>成功指標 (Success Metrics — 量化)</h2>
+<table>
+<tr><th>層級</th><th>指標</th><th>MVP 目標</th><th>量測方式</th></tr>
+<tr><td>North Star</td><td>完成發包數 / 週</td><td>Beta 期 ≥ 120</td><td>後端事件 <code>booking_submitted</code></td></tr>
+<tr><td>Activation</td><td>掃描→生成完成率</td><td>≥ 75%</td><td>漏斗 <code>scan_done→layout_done</code></td></tr>
+<tr><td>核心價值</td><td>走查→發包 轉換率</td><td>≥ 8%</td><td>漏斗 <code>walkthrough→booking</code></td></tr>
+<tr><td>品質(護欄)</td><td>P95 生成延遲</td><td>≤ 15s</td><td>APM histogram</td></tr>
+<tr><td>品質(護欄)</td><td>AR 量測誤差 P90</td><td>≤ 3cm</td><td>校準實測抽樣</td></tr>
+<tr><td>信任</td><td>發包後 7 日糾紛率</td><td>≤ 3%</td><td>客服 ticket 標記</td></tr>
+</table>
+<p class="crumb">完整 OKR 對應與埋點事件規格見 <code>metrics-okr-heart.html</code>。</p>
+
+<h2><span class="n">4.</span>使用者與情境 (Personas / Stories)</h2>
+<ul>
+<li><b>阿丞(Track A 主要):</b>「身為預算敏感的 DIY 屋主,我要快速得到可行佈局並找到附近可信工班,這樣我才能自己發包又不怕被當肥羊。」</li>
+</ul>
+
+<h2><span class="n">5.</span>需求清單 (Requirements · 優先級)</h2>
+<table>
+<tr><th>ID</th><th>需求</th><th>優先級</th><th>驗收準則 (AC)</th></tr>
+<tr><td>R1</td><td>AR 掃描生成 1:1 3D 模型</td><td><span class="tag p0">P0</span></td><td>10 秒內完成;誤差 P90 ≤3cm;低光給提示</td></tr>
+<tr><td>R2</td><td>語音/文字生成 3 版佈局(串流)</td><td><span class="tag p0">P0</span></td><td>P95 ≤15s;先回骨架;可重生成</td></tr>
+<tr><td>R3</td><td>AR 360° 走查</td><td><span class="tag p0">P0</span></td><td>可虛擬走動;顯示尺寸與誤差標註</td></tr>
+<tr><td>R4</td><td>LBS 10km 工班媒合</td><td><span class="tag p0">P0</span></td><td>只顯示已驗證工班;依評分排序</td></tr>
+<tr><td>R5</td><td>一鍵發包(打包需求+3D)</td><td><span class="tag p0">P0</span></td><td>產生可追蹤發包單;通知工班</td></tr>
+<tr><td>R6</td><td>信任機制(評價明細+合約範本)</td><td><span class="tag p1">P1</span></td><td>雙向評分;完工照;範本可下載</td></tr>
+<tr><td>R7</td><td>無障礙(語音為主、對比 AA)</td><td><span class="tag p1">P1</span></td><td>符合 WCAG 2.1 AA 對比;VoiceOver 可讀</td></tr>
+<tr><td>R8</td><td>重生成偏好記憶</td><td><span class="tag p2">P2</span></td><td>記住風格偏好以優化下次生成</td></tr>
+</table>
+
+<h2><span class="n">6.</span>依賴與假設 (Dependencies)</h2>
+<ul>
+<li>雲端 GPU 推論容量(AI 生成);多模態模型可用性。</li>
+<li>ARKit / ARCore 平面偵測精度(裝置差異)。</li>
+<li>供給端:單一城市需先招募 ≥30 家已驗證工班,否則媒合空轉。</li>
+</ul>
+
+<h2><span class="n">7.</span>風險與緩解 (Risks)</h2>
+<table>
+<tr><th>風險</th><th>影響</th><th>緩解</th></tr>
+<tr><td>AI 生成品質不穩</td><td>高</td><td>人為評測集 + 重生成 + 風格模板兜底</td></tr>
+<tr><td>雙邊冷啟動(供給不足)</td><td>高</td><td>先招募工班達門檻才開該城市</td></tr>
+<tr><td>敏感資料(位置/3D)合規</td><td>高</td><td>DPIA + 最小蒐集(見 privacy-dpia)</td></tr>
+<tr><td>AR 在低階裝置失準</td><td>中</td><td>裝置白名單 + 誤差明示 + 手動校正</td></tr>
+</table>
+
+<h2><span class="n">8.</span>發布準則 (Launch Criteria)</h2>
+<ul>
+<li>所有 P0 需求達 AC;§3 護欄指標達標。</li>
+<li>DPIA 通過、隱私政策上線、DSR(查詢/刪除)流程可用。</li>
+<li>測試實際執行且主流程通過率 ≥95%(非設計值,需真跑)。</li>
+<li>該城市供給 ≥30 家已驗證工班。</li>
+<li>Rollback 機制與 on-call 就緒(見 Design Doc)。</li>
+</ul>
+
+<h2><span class="n">9.</span>開放問題 / 進入開發前的阻擋項 (Blockers)</h2>
+<ol>
+<li>🚧 真實用戶研究(≥8 訪談)尚未完成 —— <b>阻擋</b>。</li>
+<li>🚧 市場數字需引用可查來源取代估算 —— <b>阻擋</b>。</li>
+<li>🚧 DPIA 未簽核 —— <b>阻擋</b>。</li>
+<li>法律責任邊界(平台 vs 施工方)需法遵確認條款。</li>
+</ol>
+
+<h2><span class="n">10.</span>審核簽核 (Sign-off Gate)</h2>
+<table class="sign">
+<tr><th>角色</th><th>姓名</th><th>狀態</th><th>日期</th></tr>
+<tr><td>Product Manager</td><td>—</td><td class="st">Pending</td><td>—</td></tr>
+<tr><td>Eng Lead</td><td>—</td><td class="st">Pending</td><td>—</td></tr>
+<tr><td>Design Lead</td><td>—</td><td class="st">Pending</td><td>—</td></tr>
+<tr><td>Privacy / Security</td><td>—</td><td class="st">Pending</td><td>—</td></tr>
+<tr><td>Legal</td><td>—</td><td class="st">Pending</td><td>—</td></tr>
+</table>
+<p class="crumb">Definition of Ready:上表全簽 + §9 阻擋項清空,才可進入 Phase 4 開發。目前狀態:<b style="color:var(--warn)">NOT READY(3 項阻擋未解)</b>。</p>
+
+<p class="crumb" style="margin-top:30px">SpaceMatch AI · Pre-Dev Gate · PRD v0.1 · 2026-07-03</p>
+</div></body></html>

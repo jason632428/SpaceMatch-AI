@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>階段就緒度審核 · SpaceMatch AI</title>
+<style>
+:root{--bg:#0d1017;--panel:#161b26;--ink:#e9edf5;--muted:#9aa7bd;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#28303f;--ok:#37d67a;--warn:#ff6b6b;--prov:#ffb457;--stop:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.doc{max-width:920px;margin:0 auto;padding:44px 26px 90px}
+.crumb{color:var(--muted);font-size:12px}
+h1{font-size:27px;margin:0 0 4px}h1 small{display:block;font-size:14px;color:var(--brand2);font-weight:400;margin-top:6px}
+.meta{color:var(--muted);font-size:13px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);margin:16px 0}
+.meta b{color:var(--ink)}
+h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .n{color:var(--brand);font-family:monospace;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1b2230;color:#cdd8ff}
+.b{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#0a0e16;white-space:nowrap}
+.ok{background:var(--ok)}.prov{background:var(--prov)}.part{background:#c9d24a}.stop{background:var(--stop)}
+code{background:#0a0e16;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#8fe;font-size:12px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.callout{border-left:3px solid var(--brand);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+.stopc{border-left-color:var(--stop)}.provc{border-left-color:var(--prov)}
+.legend span{display:inline-block;margin-right:14px;font-size:12px;color:var(--muted)}
+.step{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.step .k{flex:0 0 92px;color:var(--brand2);font-weight:700;font-size:13px}
+</style></head><body><div class="doc">
+<div class="crumb">SpaceMatch AI › Pre-Development Gate › Phase Readiness Review</div>
+<h1>階段就緒度審核 (Phase Readiness Review)<small>依「依賴關係 + Definition of Ready 關卡」重新審核各階段是否過早</small></h1>
+<div class="meta"><b>觸發原因:</b>先前把 Phase 0–7 全標為「完成」,但開發前關卡仍為 <b style="color:var(--warn)">NOT READY</b>,部分階段其實提早執行。<b>版本:</b> v1 · 2026-07-03</div>
+
+<div class="callout"><b>審核原則:</b>敏捷不等於「一次全做」。階段能否進行,取決於 ① <b>前置依賴</b>是否滿足、② 是否越過 <b>Definition of Ready / DPIA</b> 這種硬關卡。探索性工作(spike/PoC/低保真)可平行提前;<b>定案與實作</b>必須等關卡過。</div>
+
+<h2><span class="n">1.</span>就緒度判定總表</h2>
+<div class="legend">
+<span><b class="b ok">就位</b> 現在正確</span>
+<span><b class="b prov">待驗證</b> 可做但結論暫定</span>
+<span><b class="b part">部分過早</b> 探索可做、定案過早</span>
+<span><b class="b stop">過早/凍結</b> 關卡未過不該做</span>
+</div>
+<table>
+<tr><th>Phase</th><th>判定</th><th>前置依賴</th><th>審核說明</th></tr>
+<tr><td>0 策略</td><td><span class="b prov">待驗證</span></td><td>—</td><td>可做,但 TAM/SAM/SOM 為估算、Go 決策應標「暫定」,待真實市場數據(阻擋②)</td></tr>
+<tr><td>1 需求</td><td><span class="b prov">待驗證</span></td><td>Phase 0</td><td>Persona/旅程建立在<b>模擬訪談</b>,屬假設;需 ≥8 真實訪談(阻擋①)才算結論</td></tr>
+<tr><td>2 UX/UI</td><td><span class="b part">部分過早</span></td><td>Phase 1 驗證</td><td>低保真線框當探索 OK;<b>視覺定案 + 設計系統定版過早</b>(需求未鎖會白工)</td></tr>
+<tr><td>3 架構</td><td><span class="b part">部分過早</span></td><td>Phase 1 · PoC</td><td>效能 PoC 提早做<b>合理</b>(去風險);但<b>技術棧與微服務架構定案過早</b></td></tr>
+<tr><td>4 開發</td><td><span class="b stop">過早/凍結</span></td><td><b>Definition of Ready</b></td><td>關卡 NOT READY 不該動工;現有程式碼僅為示意骨架,應視為<b>技術驗證 spike</b>而非產品</td></tr>
+<tr><td>5 QA</td><td><span class="b stop">過早/凍結</span></td><td>Phase 4</td><td>沒有真實產物可測;測試已寫未跑,數據為目標值非量測</td></tr>
+<tr><td>6 部署</td><td><span class="b stop">過早/凍結</span></td><td>4·5·<b>DPIA</b>·Legal</td><td><b>合規紅線:</b>DPIA 未簽核就部署處理位置/3D 敏感資料 = 不可為</td></tr>
+<tr><td>7 營運</td><td><span class="b stop">過早/凍結</span></td><td>上線 + 真實用戶</td><td>無上線產品、無真實流量;A/B「+39%」等為<b>虛構示意</b>,無漏斗可分析</td></tr>
+</table>
+
+<h2><span class="n">2.</span>什麼可留、什麼要重做或凍結</h2>
+<table>
+<tr><th>類別</th><th>處置</th></tr>
+<tr><td>Phase 0/1 文件框架</td><td>✅ 保留為<b>骨架</b>;把模擬內容替換為真實研究/數據後才可定案</td></tr>
+<tr><td>Phase 2 低保真線框</td><td>✅ 保留為<b>設計探索</b>;暫不視為定版,不擴充高保真</td></tr>
+<tr><td>Phase 3 效能 PoC</td><td>✅ 保留為<b>技術 spike</b>(去風險成果);架構決策標「暫定」</td></tr>
+<tr><td>Phase 4 程式碼</td><td>⏸ 重新定位為<b>可行性 spike</b>,凍結後續開發;關卡過才進真實實作</td></tr>
+<tr><td>Phase 5/6/7 交付物</td><td>⏸ <b>凍結</b>:標為「待前置完成」;其中的數字一律視為<b>目標/示意</b>,非成果</td></tr>
+</table>
+
+<h2><span class="n">3.</span>修正後的正確順序 (Corrected Sequencing)</h2>
+<div class="step"><div class="k">現在做</div><div>把 Phase 0/1 的模擬換成真實:≥8 用戶訪談、可查證市場數據。<b>並行</b>允許:Phase 2 低保真探索、Phase 3 效能 PoC(皆為 spike,不定案)。</div></div>
+<div class="step"><div class="k">關卡 Gate</div><div>通過 <b>Definition of Ready</b>(PRD 簽核 + 阻擋項清空)與 <b>DPIA 簽核</b>。三個阻擋項未清空前,禁止進 Phase 4。</div></div>
+<div class="step"><div class="k">關卡後</div><div>Phase 4 開發 → 5 QA(真實執行)→ 6 部署(含 Legal/DPIA 就緒)→ 7 營運(有真實用戶後才談漏斗與 A/B)。</div></div>
+
+<div class="callout stopc" style="margin-top:18px"><b>🚧 結論:</b>目前唯一「就位」的工作是 Phase 0–1(待把模擬換真實)＋ Phase 2–3 的探索性 spike。<b>Phase 4–7 一律改標為「凍結 / 待關卡」,不再稱為完成。</b>此審核已同步更新 <code>README.md</code> 與 <code>talk.html</code>。</div>
+
+<p class="crumb" style="margin-top:30px">SpaceMatch AI · Pre-Dev Gate · Phase Readiness Review v1 · 2026-07-03</p>
+</div></body></html>

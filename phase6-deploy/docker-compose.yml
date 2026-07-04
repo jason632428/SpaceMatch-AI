@@ -1,0 +1,39 @@
+# SpaceMatch AI · Phase 6 · Local / staging stack
+# Role: ⚙️ DevOps
+# Brings up the full MVP backend: gateway, AI service, PostGIS, Redis.
+services:
+  gateway:
+    image: registry.spacematch.ai/gateway:latest
+    ports: ["8080:8080"]
+    environment:
+      AI_URL: http://ai:8000
+      DATABASE_URL: postgresql://sm:sm@db:5432/spacematch
+      REDIS_URL: redis://cache:6379
+    depends_on: [ai, db, cache]
+
+  ai:
+    build: ../phase4-development/backend
+    command: uvicorn layout_service:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    # GPU 節點在雲端以獨立 node pool 掛載;本地以 CPU 模擬。
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 2G }
+
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: sm
+      POSTGRES_PASSWORD: sm
+      POSTGRES_DB: spacematch
+    volumes:
+      - ../phase4-development/db/match_workers.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    ports: ["5432:5432"]
+
+  cache:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+volumes:
+  pgdata:

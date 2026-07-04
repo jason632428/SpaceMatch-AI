@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 0 · 市場驗證與商業模式</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:30px;margin:0 0 6px;background:linear-gradient(90deg,#fff,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:20px;margin:38px 0 12px;border-left:4px solid var(--brand);padding-left:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:rgba(108,140,255,.12);color:#cdd8ff}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--warn)}.part{color:var(--accent)}
+.funnel{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.fbar{margin:0 auto;text-align:center;padding:10px;border-radius:10px;color:#06101f;font-weight:700}
+.bmc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bmc .cell{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.bmc .cell h5{margin:0 0 6px;color:var(--accent);font-size:13px}
+.bmc .cell ul{margin:0;padding-left:16px;font-size:13px}
+.wide{grid-column:span 3}.half{grid-column:span 2}
+@media(max-width:720px){.bmc{grid-template-columns:1fr}.wide,.half{grid-column:span 1}}
+.decision{border:1px solid var(--ok);background:rgba(55,214,122,.08);border-radius:12px;padding:16px;margin-top:20px}
+.decision b{color:var(--ok)}
+.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:2px}
+.kpi{display:flex;gap:14px;flex-wrap:wrap}.kpi .k{flex:1;min-width:150px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.kpi .k b{display:block;font-size:26px;color:var(--brand2)}
+</style></head><body><div class="wrap">
+<div class="tag">SpaceMatch AI · Phase 0</div>
+<h1>市場驗證與商業模式決策</h1>
+<p style="color:var(--muted)">扮演角色:👑 創辦人 · 📊 數據分析 · 📋 產品經理　|　交付物:競品矩陣、市場規模、商業模式畫布、Go/No-Go</p>
+
+<h2>1 · 市場規模 (TAM / SAM / SOM)</h2>
+<div class="card">
+<div class="funnel">
+  <div class="fbar" style="width:100%;background:linear-gradient(90deg,#6c8cff,#39d0c8)">TAM 台灣年裝修/翻修市場　約 NT$ 2,500 億</div>
+  <div class="fbar" style="width:66%;background:linear-gradient(90deg,#5a7bef,#33bfb8)">SAM 願用數位工具的都會屋主　約 NT$ 500 億</div>
+  <div class="fbar" style="width:34%;background:linear-gradient(90deg,#4a6ae0,#2daaa4)">SOM 3年可觸及(單一都會圈起步)　約 NT$ 30 億</div>
+</div>
+<p style="color:var(--muted);font-size:13px;margin:6px 0 0">數字為策略級估算,用於 Go/No-Go 排序;精算延至 Phase 1 訪談後校正。</p>
+</div>
+
+<h2>2 · 競品矩陣(找出「一條龍」缺口)</h2>
+<div class="card"><table>
+<tr><th>能力</th><th>設計媒合平台</th><th>發包/找師傅 App</th><th>AR 量測 App</th><th class="yes">SpaceMatch AI</th></tr>
+<tr><td>語音/文字 → AI 生成佈局</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+<tr><td>AR 1:1 空間量測</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>AR 360° 走查確認</td><td class="no">✗</td><td class="no">✗</td><td class="part">部分</td><td class="yes">✓</td></tr>
+<tr><td>LBS 就近媒合工班</td><td class="part">部分</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td></tr>
+<tr><td>信任機制(合約/驗證)</td><td class="part">部分</td><td class="part">部分</td><td class="no">✗</td><td class="yes">✓</td></tr>
+</table>
+<p style="margin:8px 0 0"><b class="tag" style="color:var(--brand2)">洞察:</b> 沒有任何一家把「生成→量測→走查→媒合→履約」串成一條龍 —— 這就是我們的差異化縫隙。</p>
+</div>
+
+<h2>3 · 商業模式畫布 (Business Model Canvas)</h2>
+<div class="card"><div class="bmc">
+  <div class="cell"><h5>關鍵夥伴</h5><ul><li>驗證工班/工作室</li><li>建材供應商</li><li>雲端 GPU 供應商</li><li>金流/履約保證</li></ul></div>
+  <div class="cell"><h5>關鍵活動</h5><ul><li>AI 佈局生成</li><li>AR 量測精度</li><li>雙邊媒合撮合</li></ul></div>
+  <div class="cell"><h5>價值主張</h5><ul><li>講話就能設計</li><li>10 秒量、15 秒出圖</li><li>就近找到可信工班</li></ul></div>
+  <div class="cell"><h5>關鍵資源</h5><ul><li>多模態 AI 模型</li><li>AR 引擎</li><li>工班供給網絡</li></ul></div>
+  <div class="cell"><h5>顧客關係</h5><ul><li>零摩擦自助</li><li>信任背書</li><li>客服+評價</li></ul></div>
+  <div class="cell"><h5>目標客群</h5><ul><li>Track A 精打細算屋主</li><li>Track B 時間緊繃屋主</li><li>供給端:工班/工作室</li></ul></div>
+  <div class="cell half"><h5>成本結構</h5><ul><li>GPU 推論成本(最大變動成本)</li><li>研發人力 · AR/AI</li><li>供給端招募與驗證 · 獲客</li></ul></div>
+  <div class="cell"><h5>通路</h5><ul><li>App Store / Play</li><li>社群/內容行銷</li><li>建材通路異業</li></ul></div>
+  <div class="cell wide"><h5>營收來源</h5><ul><li><b>成交抽成 5–8%</b>(主要) · 供給端<b>訂閱曝光/工具費</b>(次要) · 未來:金流分期、增值設計服務</li></ul></div>
+</div></div>
+
+<h2>4 · 商業模式抉擇(抽成 vs 訂閱 vs 導流)</h2>
+<div class="card"><table>
+<tr><th>模式</th><th>優點</th><th>缺點</th><th>採用</th></tr>
+<tr><td>純抽成</td><td>與價值綁定、屋主零門檻</td><td>依賴成交量、冷啟動慢</td><td class="yes">✓ 主</td></tr>
+<tr><td>供給端訂閱</td><td>現金流穩、篩出認真工班</td><td>早期供給少不敢收</td><td class="part">✓ 次(先免費後收)</td></tr>
+<tr><td>導流費</td><td>簡單</td><td>品質不可控、傷信任</td><td class="no">✗ 不採</td></tr>
+</table></div>
+
+<h2>5 · Go / No-Go 決策</h2>
+<div class="kpi">
+  <div class="k"><b>✓</b>市場有明確一條龍缺口</div>
+  <div class="k"><b>✓</b>模式可自償(抽成+訂閱)</div>
+  <div class="k"><b>⚠</b>風險集中在 AR/AI 效能</div>
+</div>
+<div class="decision"><b>🚦 決策:GO。</b> 以「單一 Track A 的 MVP」控管技術風險先行驗證,效能紅線(10 秒量測/15 秒生成)交由 Phase 3 PoC 把關。
+<div style="margin-top:8px"><span class="pill">下一步 → Phase 1 用戶訪談驗證三大痛點假設</span></div></div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:30px">SpaceMatch AI · Phase 0 交付物 · 2026-07-03</p>
+</div></body></html>

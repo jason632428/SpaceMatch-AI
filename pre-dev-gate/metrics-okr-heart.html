@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKR + HEART + 埋點計畫 · SpaceMatch AI</title>
+<style>
+:root{--bg:#0d1017;--panel:#161b26;--ink:#e9edf5;--muted:#9aa7bd;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#28303f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.doc{max-width:900px;margin:0 auto;padding:44px 26px 90px}
+.crumb{color:var(--muted);font-size:12px}
+h1{font-size:26px;margin:0 0 4px}h1 small{display:block;font-size:14px;color:var(--brand2);font-weight:400;margin-top:6px}
+h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .n{color:var(--brand);font-family:monospace;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1b2230;color:#cdd8ff}
+code{background:#0a0e16;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#8fe;font-size:12px}
+pre{background:#0a0e16;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px}
+.okr{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.okr .o{font-weight:700;color:var(--brand2);font-size:15px}
+.okr ul{margin:8px 0 0}
+.ns{background:linear-gradient(90deg,rgba(108,140,255,.18),transparent);border:1px solid var(--brand);border-radius:12px;padding:14px 16px;margin:12px 0}
+.heart td:first-child{font-weight:700;color:var(--accent)}
+.crumb2{color:var(--muted);font-size:12px;margin-top:4px}
+</style></head><body><div class="doc">
+<div class="crumb">SpaceMatch AI › Pre-Development Gate › Metrics (OKR · HEART · Instrumentation)</div>
+<h1>成功指標:OKR + HEART + 埋點計畫<small>SpaceMatch AI — Track A MVP</small></h1>
+
+<div class="ns"><b>⭐ North Star Metric:</b> <b>每週完成發包數(Weekly Bookings Submitted)</b><br>
+<span class="crumb2">選它的理由:同時反映「使用者拿到價值」與「平台變現(抽成基礎)」,且是雙邊媒合成立的證明。</span></div>
+
+<h2><span class="n">1.</span>OKR(Beta 季)</h2>
+<div class="okr"><div class="o">O1 · 證明 Track A 核心價值閉環成立</div>
+<ul>
+<li>KR1:掃描→生成完成率 ≥ 75%</li>
+<li>KR2:走查→發包 轉換率 ≥ 8%</li>
+<li>KR3:每週完成發包數 ≥ 120</li>
+</ul></div>
+<div class="okr"><div class="o">O2 · 守住效能與信任品質</div>
+<ul>
+<li>KR1:P95 生成延遲 ≤ 15s</li>
+<li>KR2:AR 量測誤差 P90 ≤ 3cm</li>
+<li>KR3:發包後 7 日糾紛率 ≤ 3%</li>
+</ul></div>
+<div class="okr"><div class="o">O3 · 建立健康供給側</div>
+<ul>
+<li>KR1:單一城市已驗證工班 ≥ 30 家</li>
+<li>KR2:媒合後工班 48h 回覆率 ≥ 70%</li>
+</ul></div>
+
+<h2><span class="n">2.</span>HEART 框架(Google UX 指標)</h2>
+<table class="heart">
+<tr><th>維度</th><th>目標 (Goal)</th><th>信號 (Signal)</th><th>指標 (Metric)</th></tr>
+<tr><td>Happiness</td><td>使用者對生成結果滿意</td><td>生成後評分、重生成次數</td><td>佈局滿意度 ≥ 4.0/5;平均重生成 &lt; 1.5 次</td></tr>
+<tr><td>Engagement</td><td>積極使用核心功能</td><td>走查時長、方案比較次數</td><td>走查中位時長 ≥ 45s</td></tr>
+<tr><td>Adoption</td><td>新用戶採用核心流程</td><td>完成首次掃描+生成</td><td>新用戶 activation ≥ 60%</td></tr>
+<tr><td>Retention</td><td>回訪繼續專案</td><td>7 日內回訪</td><td>D7 回訪率 ≥ 25%</td></tr>
+<tr><td>Task Success</td><td>順利完成發包</td><td>漏斗完成、錯誤率</td><td>掃描→發包完成率 ≥ 20%;流程錯誤率 &lt; 2%</td></tr>
+</table>
+
+<h2><span class="n">3.</span>埋點事件規格 (Event Instrumentation Spec)</h2>
+<p class="crumb">命名規範:<code>snake_case</code>、動詞過去式;所有事件帶共通屬性 <code>user_id, session_id, platform, ts, app_version</code>。</p>
+<pre>scan_started      { }
+scan_done         { duration_ms, ar_error_cm_p90, device_model, low_light:bool }
+layout_requested  { transcript_len, budget_twd? }
+layout_skeleton   { }                         // 骨架回傳(體感計時起點)
+layout_done       { latency_ms, n_candidates, cache_hit:bool }
+layout_regenerated{ reason }
+walkthrough_start { layout_id }
+walkthrough_end   { layout_id, dwell_ms }
+workers_viewed    { count, radius_m }
+booking_submitted { booking_id, worker_id, distance_m }   // ★ North Star
+dispute_flagged   { booking_id, category }                // 護欄
+consent_granted   { scope:[location|scan|voice] }         // 隱私合規</pre>
+
+<h2><span class="n">4.</span>漏斗與護欄 (Funnel &amp; Guardrails)</h2>
+<table>
+<tr><th>漏斗步驟</th><th>事件</th></tr>
+<tr><td>1 掃描完成</td><td><code>scan_done</code></td></tr>
+<tr><td>2 生成完成</td><td><code>layout_done</code></td></tr>
+<tr><td>3 走查</td><td><code>walkthrough_end</code></td></tr>
+<tr><td>4 看工班</td><td><code>workers_viewed</code></td></tr>
+<tr><td>5 發包(North Star)</td><td><code>booking_submitted</code></td></tr>
+</table>
+<p class="crumb2"><b>護欄指標(不可因追成長而惡化):</b>P95 生成延遲、崩潰率、糾紛率、隱私同意撤回率。任一惡化即停止放量。</p>
+
+<h2><span class="n">5.</span>量測基礎建設</h2>
+<ul>
+<li>前端事件 → 收集器 → 數據倉儲;儀表板追 OKR/HEART/漏斗。</li>
+<li>A/B 實驗框架:feature flag + 指派記錄,支援 Phase 7 的「工班評價透明化」等實驗。</li>
+<li>隱私:事件不含精確位置原值(僅距離桶);遵循 DPIA 最小化。</li>
+</ul>
+
+<p class="crumb" style="margin-top:30px">SpaceMatch AI · Pre-Dev Gate · Metrics v0.1 · 2026-07-03</p>
+</div></body></html>

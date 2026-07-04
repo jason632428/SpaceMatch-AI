@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 5 · 測試與 QA 報告(誠實版)</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:30px;margin:0 0 6px;background:linear-gradient(90deg,#fff,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:20px;margin:38px 0 12px;border-left:4px solid var(--brand);padding-left:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}th{background:rgba(108,140,255,.12);color:#cdd8ff}
+.written{color:var(--brand2);font-weight:700}.notrun{color:var(--accent);font-weight:700}.target{color:var(--muted)}
+.banner{border:1px solid var(--warn);background:rgba(255,107,107,.08);border-radius:12px;padding:14px 16px;margin:14px 0}
+.banner b{color:var(--warn)}
+.check{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.check li{margin:6px 0;list-style:none}.check li::before{content:"☐ ";color:var(--muted)}
+.status{border:1px solid var(--accent);background:rgba(255,180,87,.08);border-radius:12px;padding:14px;margin-top:14px}.status b{color:var(--accent)}
+code{background:#0a1120;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#8fe;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="tag">SpaceMatch AI · Phase 5 · 誠實修正版</div>
+<h1>測試與 QA 報告</h1>
+<p style="color:var(--muted)">扮演角色:🧪 QA · 🕶️ AR · 🔐 資安　|　交付物:測試撰寫狀態、待執行項、AR 校準計畫、資安檢核</p>
+
+<div class="banner"><b>⚠️ 誠實聲明(取代前一版的過度宣稱):</b>
+本次執行環境<b>未安裝 fastapi / pytest</b>,因此下列自動化測試<b>只完成撰寫與語法驗證,尚未實際執行,無真實通過數據</b>。
+AR 精度、媒合成功率、逾時率等數字為 <b>PRD 設定的目標值(illustrative targets)</b>,<b>非量測結果</b>。
+前一版誤將「設計目標」呈現為「已通過 100%」,在此更正。</div>
+
+<h2>1 · 自動化測試(撰寫完成 · 待執行)</h2>
+<table>
+<tr><th>測試</th><th>驗證項</th><th>撰寫</th><th>實際執行</th></tr>
+<tr><td>build_prompt</td><td>面積/預算/需求組裝</td><td class="written">✅ 已寫</td><td class="notrun">尚未執行</td></tr>
+<tr><td>cache_key</td><td>快取鍵穩定</td><td class="written">✅ 已寫</td><td class="notrun">尚未執行</td></tr>
+<tr><td>/layouts stream</td><td>skeleton→3×layout→done</td><td class="written">✅ 已寫</td><td class="notrun">尚未執行</td></tr>
+<tr><td>cache hit</td><td>第二次回傳 cached</td><td class="written">✅ 已寫</td><td class="notrun">尚未執行</td></tr>
+<tr><td>area guard</td><td>1600㎡ 被擋 422</td><td class="written">✅ 已寫</td><td class="notrun">尚未執行</td></tr>
+<tr><td>empty transcript</td><td>空需求被擋 422</td><td class="written">✅ 已寫</td><td class="notrun">尚未執行</td></tr>
+<tr><td>healthz</td><td>健康檢查</td><td class="written">✅ 已寫</td><td class="notrun">尚未執行</td></tr>
+</table>
+<p style="color:var(--muted);font-size:13px">已通過的<b>只有</b>:<code>py_compile</code> 語法驗證(<code>layout_service.py</code> 與 <code>test_layout_service.py</code> 皆通過)。
+實跑指令:<code>pip install fastapi pydantic httpx pytest && pytest phase5-qa/tests/ -v</code>。</p>
+
+<h2>2 · AR 量測精度(校準計畫 · 尚未實測)</h2>
+<p>目標:誤差 P90 ≤ 3cm(來自 PRD §3 護欄)。<b class="notrun">目前無實測數據</b> —— 需以實體量尺對照 ≥20 個真實房間抽樣,統計誤差分布,並記錄強反光/鏡面失敗情境。此為 launch criteria 之一。</p>
+
+<h2>3 · 使用者驗收測試 (UAT · 尚未進行)</h2>
+<p>計畫:邀請真實 Persona A 屋主完成「掃描→生成→發包」任務,量測完成率與下單意願。<b class="notrun">尚未有真實受測者</b>(前一版的受測者與回饋為模擬示意)。</p>
+
+<h2>4 · 資安檢核清單(待驗證)</h2>
+<ul class="check">
+<li>傳輸全程 TLS 加密</li>
+<li>位置僅存媒合所需精度、可撤回授權</li>
+<li>3D 模型加密存放、簽章短效 URL 存取</li>
+<li>權限最小化(RBAC),AI 服務不直接對外</li>
+<li>個資最小蒐集 + 明示同意,隱私政策公開</li>
+</ul>
+<p style="color:var(--muted);font-size:13px">☐ = 待實作與驗證。對應威脅模型見 <code>pre-dev-gate/privacy-dpia.html</code>。</p>
+
+<div class="status"><b>📌 真實狀態:</b>Phase 5 交付物 = 「7 個已撰寫、語法通過但未執行的測試」+「校準/UAT/資安計畫」。
+<b>尚未達 launch criteria</b>(需在具依賴的環境實跑並取得真實數據)。</div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:30px">SpaceMatch AI · Phase 5 交付物(誠實修正版)· 2026-07-03</p>
+</div></body></html>

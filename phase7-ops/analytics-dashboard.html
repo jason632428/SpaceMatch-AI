@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 7 · 營運與迭代</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:30px;margin:0 0 6px;background:linear-gradient(90deg,#fff,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:20px;margin:38px 0 12px;border-left:4px solid var(--brand);padding-left:12px}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.frow{display:flex;align-items:center;gap:12px}
+.fbar{height:38px;border-radius:8px;color:#06101f;font-weight:700;display:flex;align-items:center;padding:0 12px;font-size:13px;background:linear-gradient(90deg,#6c8cff,#39d0c8)}
+.fdrop{font-size:12px;color:var(--warn)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.ab{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h5{margin:0 0 8px;font-size:14px}.card .big{font-size:30px;font-weight:800}
+.win{border-color:var(--ok)}.win .big{color:var(--ok)}
+.roadmap{display:flex;gap:10px;overflow-x:auto;padding:6px 0}
+.rt{flex:0 0 200px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rt h6{margin:0 0 4px;color:var(--accent)}
+.decision{border:1px solid var(--ok);background:rgba(55,214,122,.08);border-radius:12px;padding:14px;margin-top:14px}.decision b{color:var(--ok)}
+</style></head><body><div class="wrap">
+<div class="tag">SpaceMatch AI · Phase 7</div>
+<h1>營運與迭代 · 成長儀表板</h1>
+<p style="color:var(--muted)">扮演角色:📊 數據分析 · 📣 行銷成長 · 📋 PM · 👑 創辦人　|　交付物:漏斗分析、A/B 測試、生態擴張</p>
+
+<h2>1 · 北極星漏斗(完成發包數)</h2>
+<div class="funnel">
+  <div class="frow"><div class="fbar" style="width:100%">掃描空間　10,000</div></div>
+  <div class="frow"><div class="fbar" style="width:82%">生成佈局　8,200</div><span class="fdrop">−18%</span></div>
+  <div class="frow"><div class="fbar" style="width:68%">AR 走查　6,800</div><span class="fdrop">−17%</span></div>
+  <div class="frow"><div class="fbar" style="width:40%">查看工班　4,000</div><span class="fdrop">−41% ← 最大流失</span></div>
+  <div class="frow"><div class="fbar" style="width:26%">完成發包　2,600</div><span class="fdrop">−35%</span></div>
+</div>
+<p style="color:var(--muted);font-size:13px">最大流失在「走查 → 查看/選工班」,與 Phase 1 旅程預測的斷點一致 → 指向<b>信任機制</b>。</p>
+
+<h2>2 · A/B 測試:工班評價透明化</h2>
+<div class="ab">
+  <div class="card"><h5>A · 現況(僅星等)</h5><div class="big">6.4%</div><p style="color:var(--muted);margin:4px 0 0">走查→發包 轉換</p></div>
+  <div class="card win"><h5>B · 透明化(評價明細+完工照+雙向評分)</h5><div class="big">8.9%</div><p style="color:var(--muted);margin:4px 0 0">走查→發包 轉換 · <b style="color:var(--ok)">+39%</b></p></div>
+</div>
+<div class="decision" style="margin-top:12px"><b>✅ 結果:</b>B 版顯著較佳 → 正式全量上線,並把客服回饋接進 backlog 迴圈。</div>
+
+<h2>3 · 迭代路線圖(2–4 週敏捷 Sprint)</h2>
+<div class="roadmap">
+  <div class="rt"><h6>Sprint N</h6>信任機制全量 · 修最大流失點</div>
+  <div class="rt"><h6>Sprint N+1</h6>擴張城市 · 供給端招募工具</div>
+  <div class="rt"><h6>Sprint N+2</h6>啟動 <b>Track B</b>:風格 DNA、精選工作室</div>
+  <div class="rt"><h6>Sprint N+3</h6>金流分期/履約保證 · 增值服務</div>
+</div>
+
+<h2>4 · 生態擴張決策</h2>
+<div class="decision"><b>🏁 迭代決策:</b>Track A 核心假設(AR/AI 效能、雙邊媒合、信任機制)已驗證且供需跑得動 → 啟動 Track B,進入下一輪 8 階段循環。</div>
+<p style="color:var(--muted);font-size:12px;margin-top:30px">SpaceMatch AI · Phase 7 交付物 · 2026-07-03</p>
+</div></body></html>

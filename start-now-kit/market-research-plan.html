@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>市場調研計畫 · SpaceMatch AI</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 80px}
+.kicker{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:28px;margin:4px 0 6px}
+h2{font-size:19px;margin:30px 0 10px;border-left:4px solid var(--brand);padding-left:12px}
+.crumb{color:var(--muted);font-size:13px}.crumb a{color:var(--brand2)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(108,140,255,.12);color:#cdd8ff}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:5px 0}
+.fill{display:inline-block;min-width:120px;border-bottom:1px dashed var(--muted);color:var(--muted)}
+.warn{color:var(--accent);font-size:12.5px}
+code{background:#0a1120;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#8fe;font-size:12.5px}
+@media print{body{background:#fff;color:#111}}
+</style></head><body><div class="wrap">
+<div class="kicker">Start-Now Kit · 解阻擋項 ②</div>
+<h1>市場調研計畫</h1>
+<p class="crumb">目的:用<b>可查證來源</b>取代先前的估算 TAM/SAM/SOM 與競品資料。<a href="../can-start-now.html">← 可先實作</a></p>
+<div class="box warn">⚠️ 本頁<b>不填數字</b> —— 提供「要查什麼、去哪查、怎麼算」的模板,由負責人填入實際來源與數據後,回填到 <a href="../phase0-strategy/market-validation.html">Phase 0</a> 與 <a href="../pre-dev-gate/PRD.html">PRD</a>。</div>
+
+<h2>1 · 要回答的問題</h2>
+<ol>
+<li>市場多大?(TAM / SAM / SOM,每個數字都要有來源)</li>
+<li>競品有誰、功能缺口在哪?(是否真的沒人做「一條龍」)</li>
+<li>供給側密度:目標城市有多少可上架的工班/工作室?(決定能否避免冷啟動)</li>
+</ol>
+
+<h2>2 · 資料來源清單(可查證)</h2>
+<table>
+<tr><th>要查</th><th>建議來源類別</th></tr>
+<tr><td>裝修/營建市場規模</td><td>政府統計(主計總處家庭收支調查、內政部營建署統計)、產業公協會年報、市調機構報告</td></tr>
+<tr><td>戶數 / 屋齡 / 都會分佈</td><td>戶政/內政部人口與住宅普查、各縣市開放資料</td></tr>
+<tr><td>數位化滲透 / 使用意願</td><td>自家用戶訪談(見訪談工具包)、App 排行榜、Google Trends</td></tr>
+<tr><td>競品</td><td>App Store / Play 商店(下載量級、評分、功能)、競品官網與新聞、募資資訊</td></tr>
+<tr><td>供給側工班數</td><td>公會/工會名冊、發包平台既有工班數、政府營造業登記</td></tr>
+</table>
+<p class="warn">原則:每個數字標註「來源 + 取得日期 + 假設」,不可用無來源估值進 Go/No-Go。</p>
+
+<h2>3 · TAM / SAM / SOM 計算模板</h2>
+<div class="box">
+<b>TAM</b> = 年裝修戶數 × 平均客單價　來源 <span class="fill">　</span>　= <span class="fill">　</span><br>
+<b>SAM</b> = TAM × 願用數位工具比例（都會/年齡層）　來源 <span class="fill">　</span>　= <span class="fill">　</span><br>
+<b>SOM</b> = SAM × 首發城市佔比 × 3 年可觸及率　假設 <span class="fill">　</span>　= <span class="fill">　</span>
+</div>
+
+<h2>4 · 競品分析模板(待填)</h2>
+<table>
+<tr><th>能力 / 競品</th><th>競品A</th><th>競品B</th><th>競品C</th><th>我們</th></tr>
+<tr><td>AI 生成佈局</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>✓</td></tr>
+<tr><td>AR 1:1 量測</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>✓</td></tr>
+<tr><td>AR 360° 走查</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>✓</td></tr>
+<tr><td>LBS 媒合</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>✓</td></tr>
+<tr><td>信任機制</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>✓</td></tr>
+<tr><td>下載量級 / 評分</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td>—</td></tr>
+</table>
+
+<h2>5 · 交付與分工</h2>
+<table>
+<tr><th>交付物</th><th>負責人</th><th>期限</th></tr>
+<tr><td>TAM/SAM/SOM(含來源)</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>競品矩陣(填實)</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>首發城市供給密度估算</td><td class="fill"></td><td class="fill"></td></tr>
+</table>
+<p class="crumb" style="margin-top:8px">完成後 → 回填 Phase 0 / PRD,清除<b>阻擋項②</b>。</p>
+
+<p class="crumb" style="margin-top:24px">SpaceMatch AI · Start-Now Kit · 市場調研 · 2026-07-03</p>
+</div></body></html>

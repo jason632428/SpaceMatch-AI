@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深度研究報告 · SpaceMatch AI</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.75}
+.wrap{max-width:920px;margin:0 auto;padding:40px 22px 90px}
+.kicker{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:29px;margin:4px 0 6px}
+h2{font-size:20px;margin:34px 0 10px;border-left:4px solid var(--brand);padding-left:12px}
+h3{font-size:15.5px;margin:18px 0 6px;color:var(--accent)}
+.crumb{color:var(--muted);font-size:13px}.crumb a{color:var(--brand2)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(108,140,255,.12);color:#cdd8ff}
+sup a{color:var(--brand2);text-decoration:none;font-size:11px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:5px 0}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.stat .k{flex:1;min-width:150px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat .k b{display:block;font-size:24px;color:var(--brand2)}
+.stat .k span{font-size:12px;color:var(--muted)}
+.verdict{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;border:1px solid}
+.v-ok{border-color:var(--ok);background:rgba(55,214,122,.08)}.v-ok b{color:var(--ok)}
+.v-part{border-color:var(--accent);background:rgba(255,180,87,.08)}.v-part b{color:var(--accent)}
+.insight{border-left:3px solid var(--brand2);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.insight b{color:var(--brand2)}
+.warnc{border-left:3px solid var(--warn);background:rgba(255,107,107,.06);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:13.5px}
+.src{font-size:12.5px;color:var(--muted)}.src a{color:var(--brand2);word-break:break-all}
+.caveat{color:var(--accent);font-size:12.5px}
+</style></head><body><div class="wrap">
+<div class="kicker">SpaceMatch AI · Desk Research(有引用來源)</div>
+<h1>深度研究報告 — 解阻擋項的次級研究</h1>
+<p class="crumb">用公開資料處理被卡住的問題。相關:<a href="../can-start-now.html">可先實作</a> · <a href="../discussion-pack.html">討論包</a> · <a href="../pre-dev-gate/PRD.html">PRD</a>　|　2026-07 桌面研究</p>
+
+<div class="box">
+<b>三個阻擋項研究後的狀態:</b>
+<div class="verdict v-ok" style="margin-top:8px"><b>② 市場數據 — 大幅解決。</b>已取得可引用的市場規模、老屋基數、競品版圖(見 §1、§2)。仍需補:精確客單價區間、首發城市供給密度。</div>
+<div class="verdict v-part"><b>③ 法遵 — 補到只差簽核,並更正一處。</b>已釐清個資法對位置/3D 的實際定性(見 §4);<b>更正:位置/3D 在台灣<u>非法定「特種個資」</u></b>,但仍屬需告知同意的個資。最終仍需 DPO/律師簽核。</div>
+<div class="verdict v-part"><b>① 用戶痛點 — 次級證據強,但不取代訪談。</b>官方消費爭議統計與案例強力佐證三大痛點(見 §3);仍需你們自己的一手訪談確認代表性與意願。</div>
+</div>
+
+<h2>1 · 市場規模(可引用)</h2>
+<div class="stat">
+<div class="k"><b>~5,500 億</b><span>2025 台灣裝修年產值(上看)<sup><a href="#s1">[1]</a></sup></span></div>
+<div class="k"><b>~2,000 億</b><span>室內裝修市場(仲量聯行口徑)<sup><a href="#s2">[2]</a></sup></span></div>
+<div class="k"><b>554.5 萬宅</b><span>屋齡≥30年住宅(59%)<sup><a href="#s3">[3]</a></sup></span></div>
+<div class="k"><b>34.1 年</b><span>全台平均屋齡(2025Q2,新高)<sup><a href="#s3">[3]</a></sup></span></div>
+</div>
+<p>需求動能有三:<b>預售屋交屋潮、老屋翻新剛需、工料雙漲推升客單價</b><sup><a href="#s1">[1]</a></sup>。結構上 <b>25 坪以下小宅交易占比破四成</b> → 模組化/小宅設計成主流<sup><a href="#s1">[1]</a></sup>。台北市屋齡逾 30 年占比逾 7 成<sup><a href="#s3">[3]</a></sup>,是老屋翻新最濃的都會圈,適合當首發城市候選。</p>
+<div class="caveat">⚠️ 口徑差異:5,500 億為「裝修」整體(含工程),2,000 億為「室內裝修」較窄口徑 —— TAM/SAM 要選定口徑並註明。真實 TAM/SAM/SOM 計算仍請用 <a href="../start-now-kit/market-research-plan.html">市場調研模板</a> 帶入客單價分層。</div>
+
+<h2>2 · 競品版圖與「一條龍缺口」驗證</h2>
+<table>
+<tr><th>類別</th><th>代表</th><th>做什麼</th><th>缺什麼</th></tr>
+<tr><td>發包/媒合</td><td>PRO360 達人網<sup><a href="#s4">[4]</a></sup></td><td>需求→多方報價媒合</td><td>無 AI 生成、無 AR 量測</td></tr>
+<tr><td>內容/靈感</td><td>設計家、幸福空間<sup><a href="#s5">[5]</a></sup></td><td>案例圖庫、影音、經紀人媒合</td><td>非自助生成、無 AR</td></tr>
+<tr><td>AI 生成</td><td>RoomGPT、Interior AI、未來裝修圖說、「AI室內設計大師」App<sup><a href="#s6">[6]</a></sup></td><td>照片→風格效果圖(部分宣稱辨識平面/尺寸)</td><td>非 1:1 AR 量測、無 LBS 發包、無履約</td></tr>
+</table>
+<div class="insight"><b>關鍵洞察(策略修正):</b>「AI 生成佈局」正在<b>快速商品化</b>(免費工具眾多,已有台灣業者主打「10 秒渲染」+ B2B API)<sup><a href="#s6">[6]</a></sup>。因此我們的<b>護城河不在 AI 生成本身,而在「AR 1:1 精準量測 + LBS 就近可信媒合 + 履約信任」串成一條龍</b>。競品矩陣的差異化欄位應把重點從「會不會生成」移到「量得準 + 找得到可信的人 + 保障履約」。</div>
+<p class="caveat">⚠️ 待查:各競品實際下載量級與活躍度、是否已有人在補 AR/LBS(需持續監控,尤其「AI室內設計大師」已宣稱辨識尺寸)。</p>
+
+<h2>3 · 用戶痛點(官方次級證據)</h2>
+<div class="box">
+<b>消費爭議案件數(行政院消保會「室內設計及裝修」)</b><sup><a href="#s7">[7]</a></sup>:5 年前約 200 件 → 2020 年 287 → 2021 年 344 → <b>2022 年 420 件</b>,近 3 年上千件。DQPA 住宅消保會累計受理逾 <b>1 萬件</b>住宅爭議<sup><a href="#s9">[9]</a></sup>。
+</div>
+<p><b>最常見三大糾紛</b><sup><a href="#s7">[7]</a></sup>,正好對應我們主張的三大痛點:</p>
+<table>
+<tr><th>實際糾紛(官方)</th><th>對應我們的痛點</th><th>我們的解法</th></tr>
+<tr><td>①明細不清、事後追加費用</td><td>溝通成本 / 資訊不對稱</td><td>合約範本 + 需求打包透明化</td></tr>
+<tr><td>②驗收時實體與想像落差</td><td>設計門檻(想像難傳達)</td><td>AI 生成 + AR 360° 走查先確認</td></tr>
+<tr><td>③工程一再延宕</td><td>信任 / 履約</td><td>履約留痕 + 雙向評價</td></tr>
+</table>
+<p>「裝修蟑螂」案例(網路 4.6 星卻是蟑螂、屋主付 50 萬遭恐嚇)進一步佐證<b>信任/資訊不對稱</b>痛點的嚴重性<sup><a href="#s8">[8]</a></sup>。</p>
+<div class="warnc"><b>誠實界線:</b>以上是<b>次級證據</b>(官方統計 + 媒體案例),它強力<b>支持</b>痛點假設,但<b>不能取代</b>你們的一手訪談 —— 訪談才能得到:願付價格、發包意願、對 AI/AR 的實際接受度、以及樣本代表性。請仍照 <a href="../start-now-kit/user-interview-kit.html">訪談工具包</a> 執行 ≥8 場。</div>
+
+<h2>4 · 技術可行性:AR 量測精度(佐證紅線)</h2>
+<p>學術與業界實測支持「±3cm」是<b>可達的</b>,但<b>取決於裝置(需 LiDAR)與環境</b>:</p>
+<ul>
+<li>iPhone/iPad LiDAR 在 ~3 公尺內誤差約 <b>±2cm</b>,3–4 公尺漂移到 <b>3–5cm</b><sup><a href="#s10">[10]</a></sup>。</li>
+<li>建築量測研究:iPad Pro LiDAR 平面段精度約 <b>5.3mm</b>、點雲精度 0.02m / 準確度 0.04m<sup><a href="#s11">[11]</a></sup>。</li>
+<li>Apple ARKit 文件明載精度受<b>光線與表面材質</b>影響大<sup><a href="#s10">[10]</a></sup>。</li>
+</ul>
+<div class="insight"><b>對產品的含意:</b>①「10 秒 / ±3cm」在 <b>LiDAR 機型</b>上有實證基礎;②非 LiDAR 機型誤差較大 → PRD 應加<b>裝置白名單 / 能力偵測</b>,並在強反光/鏡面/低光情境明示誤差或提示。這一點回頭寫進 <a href="../pre-dev-gate/design-doc.html">Design Doc §3.2</a> 與 <a href="../pre-dev-gate/PRD.html">PRD R1</a>。</div>
+
+<h2>5 · 法遵:位置 + 3D 空間資料的實際定性(含更正)</h2>
+<div class="box">
+<b>更正先前 DPIA 用語:</b>台灣《個資法》的<b>「特種(敏感)個資」僅限六類</b> —— 病歷、醫療、基因、性生活、健康檢查、犯罪前科<sup><a href="#s12">[12]</a></sup>。<br>
+因此<b>位置與 3D 空間掃描<u>不是</u>法定特種個資</b>;但只要能直接或間接識別個人,即屬應保護之<b>個人資料</b><sup><a href="#s13">[13]</a></sup>,蒐集時須依 §8 <b>明確告知</b>並取得<b>同意</b>。
+</div>
+<p>§8 應告知事項:蒐集者名稱、<b>蒐集目的</b>、個資類別、<b>利用之期間/地區/對象/方式</b>、當事人<b>權利及行使方式</b><sup><a href="#s14">[14]</a></sup>。</p>
+<div class="insight"><b>結論:</b>雖非法定特種個資,但 3D 空間掃描可<b>間接推斷住家格局與財產</b>,屬<b>高隱私風險</b>,實務上仍建議<b>比照高標準</b>(DPIA + 最小化 + 加密 + 明確告知同意 + 可刪除),與我們 <a href="../pre-dev-gate/privacy-dpia.html">DPIA</a> 的方向一致 —— 只需把「敏感資料」字眼改為「高隱私風險之個人資料」以求法律精確。台灣已設<b>個人資料保護委員會</b>(籌備處)<sup><a href="#s15">[15]</a></sup>,後續法規動態需追蹤。</div>
+<p class="caveat">⚠️ 這是研究整理,非法律意見。跨境傳輸(若模型 API 在境外)與最終條款仍需律師/DPO 確認。</p>
+
+<h2>6 · 對既有文件的建議修改</h2>
+<table>
+<tr><th>文件</th><th>建議更新</th></tr>
+<tr><td>Phase 0 市場驗證</td><td>用 §1 真實數字取代估算(標來源與日期)</td></tr>
+<tr><td>PRD §1 / §3</td><td>問題陳述引用消保會統計;R1 加裝置白名單條件</td></tr>
+<tr><td>DPIA</td><td>「敏感資料」→「高隱私風險之個人資料」;補 §8 告知事項對照</td></tr>
+<tr><td>競品矩陣</td><td>差異化重點移到 AR 量測 + LBS + 履約(AI 生成已商品化)</td></tr>
+</table>
+
+<h2>來源 (Sources)</h2>
+<ol class="src">
+<li id="s1">聯合新聞網《裝修市場熱！年產值上看5500億元》<a href="https://udn.com/news/story/7241/9245511" target="_blank">udn.com</a></li>
+<li id="s2">工商時報《看好2,000億元室內裝修市場大餅》<a href="https://www.ctee.com.tw/news/20241112701981-430601" target="_blank">ctee.com.tw</a></li>
+<li id="s3">安傳媒《全台平均屋齡34.1年創新高…》<a href="https://annewsmedia.com/2025/09/17/market-news/11619/" target="_blank">annewsmedia.com</a>;內政部統計 <a href="https://www.moi.gov.tw/stat/news_detail.aspx?sn=12741" target="_blank">moi.gov.tw</a></li>
+<li id="s4">PRO360 達人網 裝潢媒合 <a href="https://www.pro360.com.tw/feature/remodel" target="_blank">pro360.com.tw</a></li>
+<li id="s5">幸福空間 <a href="https://hhh.com.tw/about/" target="_blank">hhh.com.tw</a>;100室內設計《有了裝修平台，還需要找設計師嗎？》<a href="https://www.100.com.tw/article/4074" target="_blank">100.com.tw</a></li>
+<li id="s6">RoomGPT 介紹 <a href="https://mrmad.com.tw/roomgpt" target="_blank">mrmad.com.tw</a>;未來裝修圖說(10秒渲染) <a href="https://interior.aigc-space.ai/" target="_blank">interior.aigc-space.ai</a>;「AI室內設計大師」App <a href="https://apps.apple.com/tw/app/id6749881079" target="_blank">App Store</a></li>
+<li id="s7">NOWnews《裝潢糾紛都從這裡開始…》(引消保會案件數與三大糾紛)<a href="https://www.nownews.com/news/5681037" target="_blank">nownews.com</a></li>
+<li id="s8">今周刊《網路4.6顆星師傅卻是「裝修蟑螂」…》<a href="https://www.businesstoday.com.tw/article/category/183030/post/202309060005/" target="_blank">businesstoday.com.tw</a></li>
+<li id="s9">台灣住宅品質消費者保護協會 DQPA <a href="https://www.dqpa.org/form_aa.php" target="_blank">dqpa.org</a></li>
+<li id="s10">iPhone LiDAR 建築精度指南 <a href="https://www.simplywise.com/blog/iphone-lidar-construction-accuracy/" target="_blank">simplywise.com</a>;AR vs 雷射量測 <a href="https://www.coohom.com/article/ar-measuring-apps-vs-laser-distance-meters-which-is-more-accurate" target="_blank">coohom.com</a></li>
+<li id="s11">Apple LiDAR 室內測繪精度比較(同儕評閱)<a href="https://www.tandfonline.com/doi/full/10.1080/16874048.2024.2408839" target="_blank">tandfonline.com</a></li>
+<li id="s12">個資法特種個資說明(個資保護委員會籌備處/教育資料)<a href="https://www.pdpc.gov.tw/News_Content/101/366/" target="_blank">pdpc.gov.tw</a></li>
+<li id="s13">個人資料保護法 全文 <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=I0050021" target="_blank">law.moj.gov.tw</a></li>
+<li id="s14">個資法 §8 告知義務(全國法規資料庫)<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=I0050021" target="_blank">law.moj.gov.tw</a></li>
+<li id="s15">個人資料保護委員會籌備處 <a href="https://www.pdpc.gov.tw/" target="_blank">pdpc.gov.tw</a></li>
+</ol>
+<p class="caveat">研究方法:公開網路桌面研究(2026-07)。數字以來源原文為準,口徑與日期如上標註;不構成法律或投資意見。</p>
+
+<p class="crumb" style="margin-top:24px">SpaceMatch AI · Deep Research Findings · 2026-07-03</p>
+</div></body></html>

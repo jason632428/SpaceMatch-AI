@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 1 · 需求探索</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:30px;margin:0 0 6px;background:linear-gradient(90deg,#fff,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:20px;margin:38px 0 12px;border-left:4px solid var(--brand);padding-left:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.persona{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.persona .top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.persona .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.persona h3{margin:0;font-size:18px}.persona .role{color:var(--muted);font-size:13px}
+.persona h5{color:var(--accent);margin:14px 0 4px;font-size:13px}
+.persona ul{margin:4px 0;padding-left:18px;font-size:14px}
+.bar{height:8px;background:#0a1120;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.journey{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.jstep{flex:0 0 160px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.jstep .n{width:26px;height:26px;border-radius:8px;background:var(--brand);color:#06101f;display:grid;place-items:center;font-weight:700;margin-bottom:6px}
+.jstep h6{margin:0 0 4px;font-size:13px}.jstep p{margin:0;font-size:12px;color:var(--muted)}
+.emo{font-size:18px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}th{background:rgba(108,140,255,.12);color:#cdd8ff}
+.yes{color:var(--ok);font-weight:700}.later{color:var(--accent)}
+.decision{border:1px solid var(--ok);background:rgba(55,214,122,.08);border-radius:12px;padding:16px;margin-top:16px}.decision b{color:var(--ok)}
+.quote{background:var(--panel2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:8px;font-style:italic;color:#dfe6f5;margin:8px 0}
+</style></head><body><div class="wrap">
+<div class="tag">SpaceMatch AI · Phase 1</div>
+<h1>探索與需求 · Personas / Journey / MVP</h1>
+<p style="color:var(--muted)">扮演角色:🔎 UX 研究員 · 📋 產品經理　|　交付物:訪談洞察、人物誌、使用者旅程、MVP 範圍</p>
+
+<h2>1 · 訪談洞察(痛點驗證)</h2>
+<div class="persona">
+<div class="quote">"我不是不想自己發包,是怕找到不老實的師傅,又不知道尺寸到底對不對。" — Track A 受訪者</div>
+<div class="quote">"我沒空一家一家比稿,我只想講出我喜歡的風格,然後有人幫我搞定。" — Track B 受訪者</div>
+<p>三大痛點假設 <b class="yes">全部成立</b>:資訊不對稱、溝通成本高、設計門檻高。</p>
+</div>
+
+<h2>2 · 人物誌 (Personas)</h2>
+<div class="grid2">
+  <div class="persona">
+    <div class="top"><div class="av">🧰</div><div><h3>阿丞</h3><div class="role">32歲 · 精打細算 · DIY 屋主 → Track A</div></div></div>
+    <h5>目標</h5><ul><li>控制預算、量得準</li><li>找到附近信得過的工班</li></ul>
+    <h5>挫折</h5><ul><li>怕被當肥羊、尺寸抓不準</li></ul>
+    <h5>預算敏感度</h5><div class="bar"><i style="width:90%"></i></div>
+    <h5>時間充裕度</h5><div class="bar"><i style="width:65%"></i></div>
+  </div>
+  <div class="persona">
+    <div class="top"><div class="av">👩‍💼</div><div><h3>怡如</h3><div class="role">38歲 · 時間緊繃 · 專業託付 → Track B</div></div></div>
+    <h5>目標</h5><ul><li>省心一次到位、質感對味</li><li>精選團隊、不想比稿</li></ul>
+    <h5>挫折</h5><ul><li>風格講不清楚、沒時間</li></ul>
+    <h5>預算敏感度</h5><div class="bar"><i style="width:45%"></i></div>
+    <h5>時間充裕度</h5><div class="bar"><i style="width:20%"></i></div>
+  </div>
+</div>
+
+<h2>3 · 使用者旅程 (Track A 端到端)</h2>
+<div class="journey">
+  <div class="jstep"><div class="n">1</div><h6>AR 掃描空間</h6><p>10 秒生成 1:1 3D 模型</p><div class="emo">🙂</div></div>
+  <div class="jstep"><div class="n">2</div><h6>語音說需求</h6><p>15 秒生成 3 版佈局</p><div class="emo">😍</div></div>
+  <div class="jstep"><div class="n">3</div><h6>AR 360° 走查</h6><p>虛擬走動確認</p><div class="emo">😮</div></div>
+  <div class="jstep"><div class="n">4</div><h6>LBS 媒合</h6><p>10km 內合格工班</p><div class="emo">🤔</div></div>
+  <div class="jstep"><div class="n">5</div><h6>一鍵發包</h6><p>打包需求+3D模型</p><div class="emo">😊</div></div>
+</div>
+<p style="color:var(--muted);font-size:13px">爽點:掃描秒出圖(step1-2)、走查身歷其境(step3)。<b class="warn" style="color:var(--warn)">斷點風險:</b>step4「要不要信這個工班」是最大流失點 → 需信任機制。</p>
+
+<h2>4 · MVP 範圍</h2>
+<table>
+<tr><th>功能</th><th>MVP</th><th>理由</th></tr>
+<tr><td>AR 空間掃描 → 3D</td><td class="yes">✅ 必做</td><td>核心價值起點</td></tr>
+<tr><td>語音/文字生成 3 版佈局</td><td class="yes">✅ 必做</td><td>差異化亮點</td></tr>
+<tr><td>AR 360° 走查</td><td class="yes">✅ 必做</td><td>決策臨門一腳</td></tr>
+<tr><td>LBS 工班媒合(10km)</td><td class="yes">✅ 必做</td><td>變現關鍵</td></tr>
+<tr><td>信任機制(評價/合約範本)</td><td class="yes">✅ 必做(精簡版)</td><td>解 step4 斷點</td></tr>
+<tr><td>Track B 風格 DNA</td><td class="later">⏸ 延後</td><td>驗證後再擴張</td></tr>
+</table>
+<div class="decision"><b>✅ MVP 定案:</b>只做 <b>Track A 閉環</b>(掃描→生成→走查→媒合→發包+精簡信任機制),2–4 週一個 Sprint 迭代;Track B 待核心假設驗證後啟動。</div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:30px">SpaceMatch AI · Phase 1 交付物 · 2026-07-03</p>
+</div></body></html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpaceMatch AI — Dashboard</title>
+<style>
+:root{--bg:#0a0e17;--panel:#141b29;--panel2:#0f1522;--ink:#e9eef8;--muted:#93a1bd;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#232d42;--ok:#37d67a;--warn:#ff6b6b;--part:#c9d24a}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(1200px 500px at 80% -100px,rgba(108,140,255,.16),transparent),linear-gradient(160deg,#0a0e17,#0c1220);color:var(--ink);line-height:1.6;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 30px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;font-size:22px;font-weight:800;color:#08101f}
+.brand h1{margin:0;font-size:20px}.brand .s{color:var(--muted);font-size:12.5px}
+.status-pill{font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--warn);color:var(--warn);background:rgba(255,107,107,.1)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 24px 80px}
+.sec{margin:30px 0}
+.sec h2{font-size:15px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;margin:0 0 12px;font-weight:700}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px 18px;transition:.18s;display:block}
+a.card:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.stat b{display:block;font-size:26px;color:var(--brand2);line-height:1.2}
+.stat .l{color:var(--muted);font-size:12.5px;margin-top:2px}
+.stat .sub{font-size:11.5px;color:var(--muted);margin-top:6px}
+.quick{display:flex;align-items:center;gap:13px}
+.quick .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.quick .t b{display:block;font-size:15.5px}.quick .t span{color:var(--muted);font-size:12.5px}
+.badge{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;color:#08101f;white-space:nowrap}
+.b-ver{background:var(--accent)}.b-part{background:var(--part)}.b-frz{background:var(--warn)}.b-ok{background:var(--ok)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.blk .h b{font-size:14.5px}.blk .st{font-size:11px;font-weight:700;color:var(--accent)}
+.blk .d{color:var(--muted);font-size:12.5px}
+.blk .tool{color:var(--brand2);font-size:12.5px;margin-top:4px}
+.phase{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.phase .n{width:30px;height:30px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto}
+.phase .t{flex:1;min-width:0}.phase .t b{font-size:13.5px;display:block}.phase .t span{color:var(--muted);font-size:11.5px}
+.doc{display:flex;align-items:center;gap:10px;padding:13px 15px}
+.doc .ic{font-size:18px}.doc b{font-size:13.5px}.doc span{color:var(--muted);font-size:11.5px;display:block}
+.ext{display:flex;align-items:center;gap:11px;padding:13px 15px}
+.ext .ic{font-size:20px}.ext b{font-size:13.5px}.ext span{color:var(--muted);font-size:11.5px}
+.hl{font-size:12.5px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line);padding:24px}
+.note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 12px 12px 0;padding:12px 16px;font-size:13px;color:#cdd7ea;margin-top:6px}
+</style></head><body>
+
+<div class="top">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div><h1>SpaceMatch AI</h1><div class="s">產品開發全流程 · 執行 Dashboard</div></div>
+  </div>
+  <div class="status-pill">🚧 開發前關卡 NOT READY · 開發凍結</div>
+</div>
+
+<div class="wrap">
+
+  <!-- KPIs -->
+  <div class="sec">
+    <div class="grid g4">
+      <div class="card stat"><b>3 / 8</b><div class="l">階段就位</div><div class="sub">0–1 待驗證 · 2–3 探索 · 4–7 凍結</div></div>
+      <div class="card stat"><b style="color:var(--warn)">3</b><div class="l">阻擋項未解</div><div class="sub">研究 · 市場數據 · DPIA 簽核</div></div>
+      <div class="card stat"><b>26</b><div class="l">交付物檔案</div><div class="sub">文件 · 設計 · 程式碼 · 研究</div></div>
+      <div class="card stat"><b>~5,500 億</b><div class="l">台灣裝修年產值</div><div class="sub">有來源(見研究報告)</div></div>
+    </div>
+  </div>
+
+  <!-- QUICK START -->
+  <div class="sec">
+    <h2>從這裡開始</h2>
+    <div class="grid g4">
+      <a class="card quick" href="discussion-pack.html"><div class="ic" style="background:rgba(57,208,200,.15)">👥</div><div class="t"><b>討論包</b><span>開會先看:決策/議程/行動項</span></div></a>
+      <a class="card quick" href="can-start-now.html"><div class="ic" style="background:rgba(55,214,122,.15)">✅</div><div class="t"><b>可先實作</b><span>現在能開跑、不受影響的</span></div></a>
+      <a class="card quick" href="research/deep-research-findings.html"><div class="ic" style="background:rgba(108,140,255,.15)">🔬</div><div class="t"><b>深度研究</b><span>市場/競品/法遵(有來源)</span></div></a>
+      <a class="card quick" href="pre-dev-gate/phase-readiness-review.html"><div class="ic" style="background:rgba(255,180,87,.15)">⚖︎</div><div class="t"><b>就緒度審核</b><span>哪些階段過早</span></div></a>
+    </div>
+  </div>
+
+  <!-- BLOCKERS -->
+  <div class="sec">
+    <h2>🚧 阻擋項追蹤(進開發前必清)</h2>
+    <div class="grid g3">
+      <a class="card blk" href="start-now-kit/user-interview-kit.html"><div class="h"><b>① 真實用戶研究</b><span class="st">次級證據已備</span></div><div class="d">≥8 場一手訪談,目前為模擬。次級證據強力支持痛點。</div><div class="tool">→ 用訪談工具包</div></a>
+      <a class="card blk" href="research/deep-research-findings.html"><div class="h"><b>② 市場數據</b><span class="st" style="color:var(--ok)">大幅解決</span></div><div class="d">已取得可引用市場規模/老屋基數/競品版圖。待補客單價與供給密度。</div><div class="tool">→ 看研究報告</div></a>
+      <a class="card blk" href="pre-dev-gate/privacy-dpia.html"><div class="h"><b>③ DPIA 簽核</b><span class="st">待簽核</span></div><div class="d">法律定性已釐清並更正;文件備齊,只差 DPO/律師簽核。</div><div class="tool">→ 看 DPIA / 合規包</div></a>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="sec">
+    <h2>階段就緒度(0–7)</h2>
+    <div class="grid g4">
+      <a class="card phase" href="phase0-strategy/market-validation.html"><div class="n">0</div><div class="t"><b>啟動策略</b><span>市場·商業模式·Go</span></div><span class="badge b-ver">待驗證</span></a>
+      <a class="card phase" href="phase1-discovery/personas-and-journey.html"><div class="n">1</div><div class="t"><b>探索需求</b><span>Persona·旅程·MVP</span></div><span class="badge b-ver">待驗證</span></a>
+      <a class="card phase" href="phase2-design/wireframes.html"><div class="n">2</div><div class="t"><b>UX/UI</b><span>線框·設計系統</span></div><span class="badge b-part">部分過早</span></a>
+      <a class="card phase" href="phase3-architecture/architecture.html"><div class="n">3</div><div class="t"><b>架構</b><span>選型·PoC</span></div><span class="badge b-part">部分過早</span></a>
+      <a class="card phase" href="phase4-development/backend/layout_service.py"><div class="n">4</div><div class="t"><b>開發</b><span>API·SQL·RN</span></div><span class="badge b-frz">凍結</span></a>
+      <a class="card phase" href="phase5-qa/qa-report.html"><div class="n">5</div><div class="t"><b>測試 QA</b><span>測試·報告</span></div><span class="badge b-frz">凍結</span></a>
+      <a class="card phase" href="phase6-deploy/monitoring-dashboard.html"><div class="n">6</div><div class="t"><b>部署</b><span>CI/CD·監控</span></div><span class="badge b-frz">凍結</span></a>
+      <a class="card phase" href="phase7-ops/analytics-dashboard.html"><div class="n">7</div><div class="t"><b>營運</b><span>漏斗·A/B</span></div><span class="badge b-frz">凍結</span></a>
+    </div>
+    <div class="note">Phase 4–7 為<b>示意/凍結</b>:程式碼是可行性 spike、QA 未實跑、數字為目標/示意值。完整緣由見 <a href="pre-dev-gate/phase-readiness-review.html" style="color:var(--brand2)">就緒度審核</a>。</div>
+  </div>
+
+  <!-- GATE DOCS -->
+  <div class="sec">
+    <h2>開發前關卡文件(Google-grade)</h2>
+    <div class="grid g3">
+      <a class="card doc" href="pre-dev-gate/PRD.html"><div class="ic">📋</div><div><b>PRD</b><span>量化指標·launch criteria·簽核</span></div></a>
+      <a class="card doc" href="pre-dev-gate/design-doc.html"><div class="ic">🏗️</div><div><b>Design Doc</b><span>替代方案分析·rollback</span></div></a>
+      <a class="card doc" href="pre-dev-gate/privacy-dpia.html"><div class="ic">🔐</div><div><b>Privacy DPIA</b><span>STRIDE 威脅模型·已更正</span></div></a>
+      <a class="card doc" href="pre-dev-gate/metrics-okr-heart.html"><div class="ic">📊</div><div><b>Metrics</b><span>OKR·HEART·埋點規格</span></div></a>
+      <a class="card doc" href="pre-dev-gate/phase-readiness-review.html"><div class="ic">⚖︎</div><div><b>就緒度審核</b><span>哪些階段過早</span></div></a>
+      <a class="card doc" href="talk.html"><div class="ic">🗂️</div><div><b>完整交付物索引</b><span>talk.html · 全階段</span></div></a>
+    </div>
+  </div>
+
+  <!-- START NOW KIT -->
+  <div class="sec">
+    <h2>✅ 現成工具包(可直接用,不算動開發)</h2>
+    <div class="grid g3">
+      <a class="card doc" href="start-now-kit/user-interview-kit.html"><div class="ic">🗣️</div><div><b>用戶訪談工具包</b><span>篩選·腳本·記錄·門檻 → 解①</span></div></a>
+      <a class="card doc" href="start-now-kit/market-research-plan.html"><div class="ic">📈</div><div><b>市場調研計畫</b><span>來源·TAM/SAM/SOM·競品 → 解②</span></div></a>
+      <a class="card doc" href="start-now-kit/compliance-kit.html"><div class="ic">🛡️</div><div><b>隱私合規工具包</b><span>DPA·同意文案·DSR → 解③</span></div></a>
+    </div>
+  </div>
+
+  <!-- RESEARCH HIGHLIGHTS -->
+  <div class="sec">
+    <h2>🔬 研究亮點(有引用來源)</h2>
+    <div class="grid g4">
+      <a class="card stat" href="research/deep-research-findings.html"><b>554.5 萬</b><div class="l">屋齡≥30年住宅(59%)</div><div class="sub hl">老屋翻新剛需基數</div></a>
+      <a class="card stat" href="research/deep-research-findings.html"><b>420 件</b><div class="l">2022 裝修消費爭議</div><div class="sub hl">近3年上千件·佐證痛點</div></a>
+      <a class="card stat" href="research/deep-research-findings.html"><b>±2 cm</b><div class="l">LiDAR 3m 內量測誤差</div><div class="sub hl">±3cm 紅線可達(需LiDAR)</div></a>
+      <a class="card stat" href="research/deep-research-findings.html"><b style="font-size:19px;color:var(--accent)">護城河修正</b><div class="l">AI 生成已商品化</div><div class="sub hl">改押 AR量測+LBS+履約</div></a>
+    </div>
+  </div>
+
+  <!-- EXTERNAL -->
+  <div class="sec">
+    <h2>外部帳號產物</h2>
+    <div class="grid g4">
+      <a class="card ext" href="https://www.figma.com/design/bxOgr3Ceae7DPPFbbK4Wem" target="_blank"><div class="ic">🎨</div><div><b>Figma 線框</b><span>Phase 2 · 4 畫面</span></div></a>
+      <a class="card ext" href="https://www.figma.com/board/9mkzLf178vxvTBe4Lg72U0" target="_blank"><div class="ic">🗺️</div><div><b>FigJam 架構</b><span>Phase 3</span></div></a>
+      <a class="card ext" href="https://app.notion.com/p/39252152fc018168b3e4fa037494b931" target="_blank"><div class="ic">📔</div><div><b>Notion 文件庫</b><span>Phase 0/1·PRD·DPIA</span></div></a>
+      <a class="card ext" href="https://gamma.app/docs/83s379mvgynf3e9" target="_blank"><div class="ic">📊</div><div><b>Gamma 簡報</b><span>8 階段 deck</span></div></a>
+    </div>
+  </div>
+
+</div>
+
+<div class="foot">SpaceMatch AI · Dashboard · 單一執行者兼任 13+ 職務 · 開發凍結待關卡 · 2026-07-03</div>
+
+</body></html>

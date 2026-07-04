@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Doc · SpaceMatch AI</title>
+<style>
+:root{--bg:#0d1017;--panel:#161b26;--ink:#e9edf5;--muted:#9aa7bd;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#28303f;--ok:#37d67a;--warn:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.doc{max-width:900px;margin:0 auto;padding:44px 26px 90px}
+.crumb{color:var(--muted);font-size:12px}
+h1{font-size:28px;margin:0 0 4px}h1 small{display:block;font-size:14px;color:var(--brand2);font-weight:400;margin-top:6px}
+.meta{color:var(--muted);font-size:13px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);margin:16px 0}
+.meta b{color:var(--ink)}
+h2{font-size:20px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .n{color:var(--brand);font-family:monospace;margin-right:8px}
+h3{font-size:15.5px;margin:18px 0 6px;color:#cfd8ea}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1b2230;color:#cdd8ff}
+code{background:#0a0e16;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#8fe;font-size:12.5px}
+pre{background:#0a0e16;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.chosen{color:var(--ok);font-weight:700}
+.callout{border-left:3px solid var(--accent);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+.rb{border-left-color:var(--warn)}
+</style></head><body><div class="doc">
+<div class="crumb">SpaceMatch AI › Pre-Development Gate › Design Doc (TDD)</div>
+<h1>Technical Design Document<small>SpaceMatch AI — Track A MVP</small></h1>
+<div class="meta"><b>狀態:</b> Draft for Review　|　<b>作者:</b> Architecture Lead　|　<b>版本:</b> v0.1　|　<b>Reviewers:</b> Backend / AI / AR / SRE / Security</div>
+
+<h2><span class="n">1.</span>背景與目標</h2>
+<p>實作 PRD 的 P0 需求(R1–R5)。核心技術挑戰為兩條效能紅線:<b>AR 10 秒量測</b>與 <b>AI 15 秒生成</b>,以及 <b>LBS 低延遲地理查詢</b>。本文聚焦架構決策、替代方案取捨、失敗模式與回滾。</p>
+<h3>Non-Goals</h3>
+<ul><li>不在本文處理 Track B 的影像風格分析管線。</li><li>不含金流託管系統設計。</li></ul>
+
+<h2><span class="n">2.</span>整體架構(選定方案)</h2>
+<pre>[App/AR (RN + ARKit/ARCore)]
+      │  HTTPS / NDJSON stream
+      ▼
+[API Gateway (NestJS)] ──► [AI Service (FastAPI + GPU pool)]  生成佈局(串流)
+      │                └─► [Match Service (PostGIS)]          10km 媒合
+      │                └─► [Model Store (S3 + 簽章URL)]        3D/AR 資產
+      │                └─► [Auth / Review / Contract]          信任機制
+      ▼
+[Postgres+PostGIS] [Redis(快取/佇列)]  [Object Storage]</pre>
+
+<h2><span class="n">3.</span>替代方案分析 (Alternatives Considered)</h2>
+<p class="crumb">這是先前版本缺的核心。每個關鍵決策都列出選項、取捨與選擇理由。</p>
+
+<h3>3.1 服務架構:單體 vs 微服務</h3>
+<table>
+<tr><th>選項</th><th>優點</th><th>缺點</th><th>決策</th></tr>
+<tr><td>單體(Monolith)</td><td>初期簡單、部署快</td><td>GPU 推論與一般 API 綁在一起無法獨立擴縮,尖峰互相拖累</td><td>否</td></tr>
+<tr><td class="chosen">微服務(AI 服務獨立)</td><td>AI/GPU 節點獨立 auto-scale,故障隔離</td><td>營運複雜度較高</td><td class="chosen">✅ 選用</td></tr>
+</table>
+<p class="crumb">理由:生成是最貴且最尖峰的路徑,必須能獨立擴縮並在逾時單獨降級,否則會拖垮媒合等即時請求。</p>
+
+<h3>3.2 AR 運算:純裝置端 vs 雲端 vs 混合</h3>
+<table>
+<tr><th>選項</th><th>取捨</th><th>決策</th></tr>
+<tr><td>純裝置端(ARKit/ARCore)</td><td>低延遲、隱私佳;受裝置能力限制</td><td>基礎</td></tr>
+<tr><td>純雲端重建</td><td>精度高;上傳延遲大、耗流量、3D 資料外送隱私風險</td><td>否</td></tr>
+<tr><td class="chosen">混合:裝置端量測 + 雲端精修(選用性)</td><td>10 秒紅線靠裝置端達成,雲端僅做非即時精修</td><td class="chosen">✅ 選用</td></tr>
+</table>
+
+<h3>3.3 生成模型:自建 vs 商用 API(Build vs Buy)</h3>
+<table>
+<tr><th>選項</th><th>取捨</th><th>決策</th></tr>
+<tr><td class="chosen">MVP 先用商用多模態 API</td><td>上市快、免自養 GPU 訓練;單位成本較高、受供應商限制</td><td class="chosen">✅ MVP 選用</td></tr>
+<tr><td>自建/微調模型</td><td>長期成本低、可控;前期投入大</td><td>驗證後再評估</td></tr>
+</table>
+<p class="crumb">抽象出 <code>LayoutProvider</code> 介面,讓日後可替換為自建模型而不動上層。</p>
+
+<h3>3.4 回傳方式:一次回傳 vs 串流</h3>
+<p>選 <b class="chosen">串流(NDJSON)</b>:先回 skeleton 再漸進出圖,命中「15 秒體感」;若等三張全部生成完才回,P95 會爆紅線。</p>
+
+<h2><span class="n">4.</span>延遲預算 (Latency Budget · 生成路徑)</h2>
+<table>
+<tr><th>階段</th><th>預算</th><th>策略</th></tr>
+<tr><td>Gateway 路由 + 驗證</td><td>~150ms</td><td>連線池、JWT 快取</td></tr>
+<tr><td>Prompt 組裝 + 快取查詢</td><td>~100ms</td><td>Redis 命中直接回</td></tr>
+<tr><td>模型推論(3 案,串流)</td><td>~12s(P95)</td><td>GPU 池、骨架先回、漸進</td></tr>
+<tr><td>資產寫入 S3 + 簽章 URL</td><td>~500ms</td><td>非阻塞、背景完成</td></tr>
+<tr><td><b>總計 P95</b></td><td><b>≤ 15s ✅</b></td><td>護欄告警設 13s</td></tr>
+</table>
+
+<h2><span class="n">5.</span>資料模型與 API 契約</h2>
+<pre>POST /layouts        → NDJSON: {event:skeleton|layout|done|cached}
+GET  /workers?lat&lng&radius=10000  → [{id,name,rating,distance_m}]
+POST /bookings       → {booking_id, status}
+workers(geom GEOGRAPHY, verified, rating)  -- GiST 索引(必要)</pre>
+
+<h2><span class="n">6.</span>失敗模式與降級 (Failure Modes)</h2>
+<table>
+<tr><th>失敗</th><th>偵測</th><th>降級行為</th></tr>
+<tr><td>AI 服務逾時/掛掉</td><td>健康檢查 + P95 告警</td><td>回傳風格模板兜底 + 提示稍後重生成,不阻塞其他流程</td></tr>
+<tr><td>GPU 池滿載</td><td>佇列長度</td><td>排隊 + 顯示預估等待;超閾值暫時關閉重生成</td></tr>
+<tr><td>PostGIS 慢查詢</td><td>slow query log</td><td>回退到較大快取半徑結果;告警</td></tr>
+<tr><td>S3 寫入失敗</td><td>錯誤率</td><td>本地暫存重試;不影響已回傳的佈局</td></tr>
+</table>
+
+<h2><span class="n">7.</span>發布與回滾 (Rollout &amp; Rollback)</h2>
+<div class="callout"><b>Rollout:</b> 藍綠部署 → 健康檢查 gate → 單一城市封閉 Beta → 依護欄指標逐步放量(1% → 10% → 100%,以 feature flag 控制)。</div>
+<div class="callout rb"><b>Rollback 觸發條件(任一即回滾):</b>
+<ul>
+<li>API 錯誤率 &gt; 2%(5 分鐘移動平均)</li>
+<li>P95 生成延遲 &gt; 18s 持續 10 分鐘</li>
+<li>AR 崩潰率 &gt; 1%</li>
+<li>任何 P0 資安/隱私事件</li>
+</ul>
+<b>Rollback 動作:</b> <code>kubectl patch svc</code> 將流量切回 BLUE 上一穩定版(&lt;1 分鐘);feature flag 立即關閉問題功能;資料庫遷移採 backward-compatible,不做破壞性 schema 變更以確保可回滾。</div>
+
+<h2><span class="n">8.</span>安全性考量</h2>
+<ul>
+<li>AI/Match 服務不直接對外,只經 Gateway;服務間 mTLS。</li>
+<li>3D 模型與位置為敏感資料 → 加密儲存、簽章短效 URL、RBAC 最小權限。</li>
+<li>威脅模型見 <code>privacy-dpia.html §威脅模型(STRIDE)</code>。</li>
+</ul>
+
+<h2><span class="n">9.</span>測試策略</h2>
+<ul>
+<li>單元:provider 介面、prompt 組裝、地理查詢邊界。</li>
+<li>整合:完整閉環(掃描 mock→生成→媒合→發包)。</li>
+<li>負載:生成路徑 P95 壓測到目標 QPS。</li>
+<li>AR 精度:實體量尺校準抽樣(見 QA 報告,需真跑)。</li>
+</ul>
+
+<h2><span class="n">10.</span>成本估算(概念)</h2>
+<p>最大變動成本 = GPU 推論(每次生成 3 案)。策略:快取重複 brief、限制免費重生成次數、離峰批次精修。單位經濟需在 Beta 後以實際 token/推論成本校正,確認抽成 5–8% 可覆蓋。</p>
+
+<h2><span class="n">11.</span>審核 (Review Sign-off)</h2>
+<table>
+<tr><th>Reviewer</th><th>領域</th><th>狀態</th></tr>
+<tr><td>Backend Lead</td><td>API/資料</td><td>Pending</td></tr>
+<tr><td>AI Lead</td><td>生成/延遲</td><td>Pending</td></tr>
+<tr><td>AR Lead</td><td>量測精度</td><td>Pending</td></tr>
+<tr><td>SRE</td><td>部署/回滾</td><td>Pending</td></tr>
+<tr><td>Security</td><td>威脅模型</td><td>Pending</td></tr>
+</table>
+
+<p class="crumb" style="margin-top:30px">SpaceMatch AI · Pre-Dev Gate · Design Doc v0.1 · 2026-07-03</p>
+</div></body></html>

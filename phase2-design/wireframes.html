@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 2 · 線框 + 設計系統</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121829;--panel2:#0f1524;--ink:#e8edf7;--muted:#9aa7c2;--brand:#6c8cff;--brand2:#39d0c8;--accent:#ffb457;--line:#25314f;--ok:#37d67a}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b0f1a,#0d1424);color:var(--ink);line-height:1.7}
+.wrap{max-width:1050px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:30px;margin:0 0 6px;background:linear-gradient(90deg,#fff,#9db6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--brand2);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:20px;margin:38px 0 12px;border-left:4px solid var(--brand);padding-left:12px}
+.screens{display:flex;gap:18px;overflow-x:auto;padding:10px 0}
+.phone{flex:0 0 240px;height:480px;background:#0a0e18;border:8px solid #1c2540;border-radius:32px;padding:14px 12px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.phone .notch{width:80px;height:5px;background:#2a3556;border-radius:5px;margin:0 auto 12px}
+.phone h4{font-size:14px;margin:0 0 10px;color:var(--brand2)}
+.wf{background:#141b2e;border:1px dashed #33406a;border-radius:8px;margin:6px 0;padding:8px;font-size:12px;color:var(--muted)}
+.wf.big{height:120px;display:grid;place-items:center;color:#5b6a90}
+.btn{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#06101f;text-align:center;padding:9px;border-radius:10px;font-weight:700;font-size:13px;margin-top:8px}
+.card3{display:flex;gap:6px;margin:6px 0}.card3 .c{flex:1;height:60px;background:#141b2e;border:1px solid #33406a;border-radius:8px;display:grid;place-items:center;font-size:11px;color:var(--muted)}
+.mic{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;margin:8px auto;font-size:20px}
+.tokens{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden}.swatch .col{height:56px}.swatch .lab{padding:6px 8px;font-size:11px;color:var(--muted);background:var(--panel)}
+.typo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.result{border:1px solid var(--ok);background:rgba(55,214,122,.08);border-radius:12px;padding:12px 14px;margin-top:12px}.result b{color:var(--ok)}
+.workflow{display:flex;flex-wrap:wrap;gap:8px}.workflow span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="tag">SpaceMatch AI · Phase 2</div>
+<h1>UX/UI · 線框、原型、設計系統</h1>
+<p style="color:var(--muted)">扮演角色:🎨 UX 設計 · 🎨 UI 設計 · 🔎 UX 研究員　|　交付物:4 畫面線框、設計 Token、可用性測試修正</p>
+
+<h2>1 · 低保真線框 (4 核心畫面)</h2>
+<div class="screens">
+  <div class="phone"><div class="notch"></div><h4>① 掃描引導</h4>
+    <div class="wf big">📷 AR 相機取景框</div>
+    <div class="wf">提示:緩慢移動掃描地面與牆面</div>
+    <div class="btn">開始掃描</div>
+  </div>
+  <div class="phone"><div class="notch"></div><h4>② 佈局選擇</h4>
+    <div class="wf">🎙 "我想要開放式廚房..."</div>
+    <div class="card3"><div class="c">方案A</div><div class="c">方案B</div><div class="c">方案C</div></div>
+    <div class="wf">預算/風格摘要</div>
+    <div class="btn">進入 AR 走查</div>
+  </div>
+  <div class="phone"><div class="notch"></div><h4>③ AR 360° 走查</h4>
+    <div class="wf big">🕶️ 虛擬走動視野</div>
+    <div class="wf">尺寸標註(誤差 ±3cm)</div>
+    <div class="btn">就用這個方案</div>
+  </div>
+  <div class="phone"><div class="notch"></div><h4>④ 工班媒合</h4>
+    <div class="wf">📍 你附近 10km · 5 位合格工班</div>
+    <div class="wf">⭐ 4.8 · 已驗證 · 3.2km</div>
+    <div class="wf">⭐ 4.6 · 已驗證 · 5.1km</div>
+    <div class="btn">一鍵發包</div>
+  </div>
+</div>
+<p style="color:var(--muted);font-size:13px">原則落實「零摩擦:講話＝設計」,主流程點擊數 ≤ 5;語音優先輸入。</p>
+
+<h2>2 · 設計系統 · 色彩 Token</h2>
+<div class="tokens">
+  <div class="swatch"><div class="col" style="background:#6c8cff"></div><div class="lab">Brand / #6C8CFF</div></div>
+  <div class="swatch"><div class="col" style="background:#39d0c8"></div><div class="lab">Generate / #39D0C8</div></div>
+  <div class="swatch"><div class="col" style="background:#ffb457"></div><div class="lab">Accent / #FFB457</div></div>
+  <div class="swatch"><div class="col" style="background:#37d67a"></div><div class="lab">Success / #37D67A</div></div>
+  <div class="swatch"><div class="col" style="background:#0b0f1a"></div><div class="lab">BG / #0B0F1A</div></div>
+  <div class="swatch"><div class="col" style="background:#e8edf7"></div><div class="lab">Ink / #E8EDF7</div></div>
+</div>
+
+<h2>3 · 字級與間距 Token</h2>
+<div class="typo">
+  <div style="font-size:30px;font-weight:800">H1 · 30px / 800　標題</div>
+  <div style="font-size:20px;font-weight:700;color:var(--brand2)">H2 · 20px / 700　區塊</div>
+  <div style="font-size:15px">Body · 15px / 400　內文段落文字</div>
+  <div style="font-size:12px;color:var(--muted)">Caption · 12px　輔助說明</div>
+  <p style="margin:10px 0 0;color:var(--muted);font-size:13px">間距階梯:4 / 8 / 12 / 16 / 24 / 40 px　·　圓角:8 / 12 / 16 / 999(pill)</p>
+</div>
+
+<h2>4 · 可用性測試 → 修正</h2>
+<div class="workflow"><span>受測 5 人</span><span>任務:掃描→生成→發包</span><span>完成率 4/5</span><span>卡關:生成等待焦慮</span></div>
+<div class="result"><b>✅ 修正:</b>「生成中」加入 15 秒進度動畫 + 骨架屏,並先回骨架再漸進出圖,降低跳出。此設計系統已同步到 Figma(見 Figma 檔案)。</div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:30px">SpaceMatch AI · Phase 2 交付物 · 2026-07-03</p>
+</div></body></html>
